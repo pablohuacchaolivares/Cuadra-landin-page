@@ -1,0 +1,125 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import Scene from '../ui/Scene.astro';
+import PriceChip from '../ui/PriceChip.astro';
+import ParkingPin from '../ui/ParkingPin.astro';
+import { story } from '../../data/content';
+const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cuadra-motion.mp4'));
+---
+<section id="historia" class="story relative" aria-labelledby="story-title">
+  <h2 id="story-title" class="sr-only">El problema empieza al salir de casa</h2>
+
+  {story.moments.map((m, i) => (
+    <article class="moment moment-tense" data-reveal>
+      <Scene name={m.scene} fallback={m.fallback as any} sizes="100vw" class="moment-scene" />
+      <div class="moment-shade" aria-hidden="true"></div>
+      <div class="container-site moment-body">
+        {m.time && <p class="eyebrow moment-time">{m.time}</p>}
+        <h3 class="moment-title">{m.title}</h3>
+        {m.body && <p class="moment-sub">{m.body}</p>}
+        {i === 1 && (
+          <div class="stats">
+            <p class="stats-lead">{story.statsLead}</p>
+            <ul class="stats-list">
+              {story.stats.map((s) => (
+                <li><strong>{s.value}</strong><span>{s.text}</span></li>
+              ))}
+            </ul>
+            <p class="stats-source">{story.source}</p>
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+
+  <article class="moment moment-turn" data-reveal>
+    <div class="turn-map" aria-hidden="true">
+      <svg class="turn-grid" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="cuadras" width="120" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+            <rect x="10" y="10" width="100" height="76" rx="6" class="block" />
+          </pattern>
+        </defs>
+        <rect width="800" height="600" fill="url(#cuadras)" />
+      </svg>
+      <div class="turn-glow"></div>
+      {story.turn.markers.map((m, i) => (
+        <PriceChip price={m.price} class="turn-chip" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
+      ))}
+      <ParkingPin price={story.turn.reserved.price} class="turn-pin" style={`left:${story.turn.reserved.x}%;top:${story.turn.reserved.y}%`} />
+    </div>
+    <div class="turn-shade" aria-hidden="true"></div>
+    <div class="container-site moment-body turn-body">
+      <p class="eyebrow moment-time turn-time">{story.turn.time}</p>
+      <h3 class="moment-title turn-title">{story.turn.title}</h3>
+    </div>
+  </article>
+
+  {hasBrandVideo && (
+    <div class="brand-motion">
+      <video src="/media/brand/cuadra-motion.mp4" muted playsinline loop autoplay preload="none" aria-hidden="true"></video>
+    </div>
+  )}
+</section>
+
+<style>
+  /* Tramo tenso: cada momento se apila sobre el anterior (sticky), encuadres cerrados, texto apretado. */
+  .moment { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: flex-end; background: var(--color-night-2); }
+  :global(.moment-scene .scene-img) { transform: scale(1.12); transition: transform 6s linear; }
+  .moment.is-in :global(.moment-scene .scene-img) { transform: scale(1.02); }
+  .moment-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 4 15 / 0.55) 0%, rgb(5 4 15 / 0.2) 35%, rgb(5 4 15 / 0.88) 78%, var(--color-night-2) 100%); }
+  .moment-body { position: relative; z-index: 2; padding-bottom: clamp(3rem, 8vh, 6rem); }
+  .moment-time { color: var(--color-surface-light); opacity: 0.8; }
+  .moment-title { margin-top: 0.875rem; max-width: 16ch; font-size: var(--text-h2); line-height: 0.96; letter-spacing: -0.035em; }
+  .moment-sub { margin-top: 1rem; font-size: var(--text-lead); color: var(--color-muted-dark); max-width: 30ch; }
+  .moment-tense [class^='moment-'], .moment-tense .stats { opacity: 0; transform: translateY(18px); transition: opacity 300ms var(--ease-out-power3), transform 300ms var(--ease-out-power3); }
+  .moment-tense.is-in [class^='moment-'], .moment-tense.is-in .stats { opacity: 1; transform: none; }
+  .moment-tense.is-in .moment-title { transition-delay: 60ms; }
+  .moment-tense.is-in .stats { transition-delay: 140ms; }
+
+  .stats { margin-top: 1.75rem; }
+  .stats-lead { font-size: 0.9375rem; color: var(--color-muted-dark); }
+  .stats-list { margin-top: 0.75rem; display: grid; gap: 0.75rem; }
+  @media (min-width: 768px) { .stats-list { grid-template-columns: repeat(3, minmax(0, 220px)); gap: 2rem; } }
+  .stats-list li { display: flex; align-items: baseline; gap: 0.75rem; }
+  @media (min-width: 768px) { .stats-list li { flex-direction: column; gap: 0.25rem; } }
+  .stats-list strong { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; min-width: 4.5ch; }
+  .stats-list span { font-size: 0.9375rem; line-height: 1.35; color: var(--color-muted-dark); }
+  .stats-source { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--color-muted-dark); }
+
+  /* Giro: aparece la interfaz, se apaga el rojo, entra la luz violeta y el ritmo se frena (600 ms). */
+  .moment-turn { background: radial-gradient(90% 70% at 70% 60%, var(--color-night-1) 0%, var(--color-night-2) 70%); align-items: flex-start; }
+  .turn-map { position: absolute; inset: 0; }
+  .turn-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .turn-grid :global(.block) { fill: rgb(157 144 255 / 0.07); stroke: rgb(157 144 255 / 0.16); stroke-width: 1; }
+  .turn-glow { position: absolute; left: 50%; top: 55%; width: 70vmax; height: 50vmax; translate: -50% -50%; background: radial-gradient(closest-side, rgb(89 60 251 / 0.35), transparent); opacity: 0; transition: opacity 1.2s var(--ease-out-power3); }
+  :global(.turn-chip) { position: absolute; translate: -50% -50%; opacity: 0; transform: scale(0.6); transition: opacity 600ms var(--ease-out-power3), transform 600ms var(--ease-out-power3); transition-delay: calc(500ms + var(--i) * 180ms); }
+  :global(.turn-pin) { position: absolute; translate: -50% -100%; opacity: 0; transform: translateY(-24px); transition: opacity 600ms var(--ease-out-power3) 1700ms, transform 600ms var(--ease-out-power3) 1700ms; }
+  .moment-turn.is-in .turn-glow { opacity: 1; }
+  .moment-turn.is-in :global(.turn-chip) { opacity: 1; transform: none; }
+  .moment-turn.is-in :global(.turn-pin) { opacity: 1; transform: none; }
+  .turn-shade { position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-night-2) 0%, rgb(5 4 15 / 0.7) 30%, transparent 55%); pointer-events: none; }
+  .turn-body { padding-top: clamp(6rem, 14vh, 9rem); }
+  .turn-time { color: var(--color-brand-light); opacity: 1; }
+  .turn-title { max-width: 14ch; line-height: 1.02; letter-spacing: -0.03em; }
+  .turn-time, .turn-title { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease-out-power3), transform 600ms var(--ease-out-power3); }
+  .moment-turn.is-in .turn-time, .moment-turn.is-in .turn-title { opacity: 1; transform: none; }
+  .moment-turn.is-in .turn-title { transition-delay: 120ms; }
+
+  .brand-motion video { width: 100%; display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moment { position: relative; }
+    .moment-tense [class^='moment-'], .moment-tense .stats, .turn-time, .turn-title, :global(.turn-chip), :global(.turn-pin), .turn-glow { opacity: 1 !important; transform: none !important; }
+    :global(.moment-scene .scene-img) { transform: none !important; }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { threshold: 0.35 });
+  items.forEach((el) => io.observe(el));
+</script>

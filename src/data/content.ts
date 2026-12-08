@@ -13,3 +13,27 @@ export const hero = {
   /** Pin de cochera reservada sobre la escena (posición en % de la escena). */
   pin: { price: 'S/ 8', label: 'Cochera reservada a S/ 8 la hora', desktop: { x: 79, y: 33 }, mobile: { x: 58, y: 74 } },
 };
+
+export const story = {
+  moments: [
+    { id: 'm1', time: '7:50 a. m.', title: 'Sales de casa y ya estás pensando dónde lo vas a dejar.', scene: 'story-01-vueltas', fallback: 'traffic' },
+    { id: 'm2', time: '8:40 a. m. · Tercera vuelta a la misma cuadra', title: 'El tráfico se aguanta. La incertidumbre, no.', scene: 'story-02-lima', fallback: 'night-city' },
+    { id: 'm3', time: '', title: 'Los sitios existen. Solo que no se ven.', body: 'Cocheras de vecinos vacías todo el día.', scene: 'story-03-cochera', fallback: 'garage-dusk' },
+  ],
+  stats: [
+    { value: '91 %', text: 'tiene problemas para estacionar al menos algunas veces' },
+    { value: '58 %', text: 'da vueltas hasta encontrar sitio' },
+    { value: '76 %', text: 'dice que la seguridad es lo más importante' },
+  ],
+  statsLead: 'De los conductores que encuestamos:',
+  source: 'Encuesta de Cuadra a conductores de Lima, octubre de 2026, 33 respuestas.',
+  turn: {
+    time: '7:50 a. m.',
+    title: 'Con Cuadra, sales de casa con el sitio resuelto.',
+    markers: [
+      { price: 'S/ 5', x: 20, y: 52 }, { price: 'S/ 6', x: 74, y: 46 }, { price: 'S/ 7', x: 78, y: 68 },
+      { price: 'S/ 6', x: 26, y: 82 }, { price: 'S/ 9', x: 46, y: 62 },
+    ],
+    reserved: { price: 'S/ 8', x: 58, y: 84 },
+  },
+};
