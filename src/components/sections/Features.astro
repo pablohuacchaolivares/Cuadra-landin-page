@@ -84,8 +84,12 @@ const screens = [...new Set(features.items.map((f) => f.screen))];
     .features-phone { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: calc(50svh - min(34rem, 80svh) / 2); align-self: start; height: min(34rem, 80svh); aspect-ratio: 9 / 19.2; justify-self: center; }
     .features-layer { position: absolute; inset: 0; opacity: 0; transform: scale(0.97); transition: opacity 400ms var(--ease-out-power3), transform 400ms var(--ease-out-power3); }
     .features-layer.is-active { opacity: 1; transform: none; }
-    .feature-row { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; opacity: 0.32; transition: opacity 300ms var(--ease-out-power3); }
-    .feature-row.is-active { opacity: 1; }
+    .feature-row { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; }
+    .feature-row .feature-name, .feature-row .feature-text { color: rgb(237 237 237 / 0.56); transition: color 300ms var(--ease-out-power3); }
+    .feature-row .feature-icon { opacity: 0.5; transition: opacity 300ms; }
+    .feature-row.is-active .feature-name { color: var(--color-surface-light); }
+    .feature-row.is-active .feature-text { color: var(--color-muted-dark); }
+    .feature-row.is-active .feature-icon { opacity: 1; }
     .feature-row.is-left { grid-column: 1; align-items: flex-end; text-align: right; }
     .feature-row.is-left .feature-text { margin-left: auto; }
     .feature-row.is-right { grid-column: 3; }

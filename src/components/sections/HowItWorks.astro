@@ -73,8 +73,11 @@ import { how } from '../../data/content';
     .how-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
     .how-grid { width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; }
     .how-steps { gap: 2.25rem; }
-    .how-step { opacity: 0.3; transition: opacity 300ms var(--ease-out-power3); }
-    .how-step.is-active { opacity: 1; }
+    .how-step .how-name, .how-step .how-text { color: rgb(237 237 237 / 0.52); transition: color 300ms var(--ease-out-power3); }
+    .how-step .how-num { opacity: 0.45; }
+    .how-step.is-active .how-name { color: var(--color-surface-light); }
+    .how-step.is-active .how-text { color: var(--color-muted-dark); }
+    .how-step.is-active .how-num { opacity: 1; }
     .how-step.is-active .how-num { color: var(--color-brand); -webkit-text-stroke-color: var(--color-brand); }
     .how-num { font-size: clamp(4rem, 2rem + 4vw, 6rem); transition: color 300ms var(--ease-out-power3); }
     .how-step-phone { display: none; }
