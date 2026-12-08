@@ -1,0 +1,90 @@
+---
+import Phone from '../ui/Phone.astro';
+import { how } from '../../data/content';
+---
+<section id="como-funciona" class="how" aria-labelledby="how-title" data-how>
+  <div class="how-stage">
+    <div class="container-site how-grid">
+      <div class="how-copy">
+        <h2 id="how-title" class="how-title text-h2">{how.title}</h2>
+        <ol class="how-steps">
+          {how.steps.map((s, i) => (
+            <li class:list={['how-step', { 'is-active': i === 0 }]} data-step={i}>
+              <span class="how-num" aria-hidden="true">{s.n}</span>
+              <div>
+                <h3 class="how-name">{s.title}</h3>
+                <p class="how-text">{s.text}</p>
+              </div>
+              <div class="how-step-phone"><Phone screen={s.screen} sizes="(min-width: 768px) 260px, 62vw" /></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="how-phone" aria-hidden="true">
+        <div class="how-halo"></div>
+        {how.steps.map((s, i) => (
+          <div class:list={['how-layer', { 'is-active': i === 0 }]} data-layer={i}>
+            <Phone screen={s.screen} sizes="340px" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-how]');
+  const wide = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  if (root) {
+    const steps = [...root.querySelectorAll<HTMLElement>('.how-step')];
+    const layers = [...root.querySelectorAll<HTMLElement>('.how-layer')];
+    let current = 0;
+    const set = (i: number) => {
+      if (i === current) return;
+      current = i;
+      steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      layers.forEach((l, k) => l.classList.toggle('is-active', k === i));
+    };
+    const onScroll = () => {
+      if (!wide.matches) return;
+      const r = root.getBoundingClientRect();
+      const travel = r.height - window.innerHeight;
+      const p = Math.min(Math.max(-r.top / travel, 0), 0.999);
+      set(Math.floor(p * steps.length));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+
+<style>
+  .how { background: var(--color-night-2); padding-block: var(--spacing-section); }
+  .how-title { margin-bottom: clamp(2rem, 5vw, 3rem); }
+  .how-steps { display: grid; gap: 3.5rem; }
+  .how-step { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; row-gap: 2rem; align-items: start; }
+  .how-num { font-size: clamp(4.5rem, 3rem + 6vw, 8rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px var(--color-brand-light); }
+  .how-name { font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); margin: 0.25rem 0 0.5rem; }
+  .how-text { color: var(--color-muted-dark); font-size: var(--text-lead); max-width: 28ch; }
+  .how-step-phone { grid-column: 1 / -1; width: min(62%, 260px); margin-inline: auto; }
+  .how-phone { display: none; }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .how { height: 300svh; padding-block: 0; }
+    .how-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+    .how-grid { width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; }
+    .how-steps { gap: 2.25rem; }
+    .how-step { opacity: 0.3; transition: opacity 300ms var(--ease-out-power3); }
+    .how-step.is-active { opacity: 1; }
+    .how-step.is-active .how-num { color: var(--color-brand); -webkit-text-stroke-color: var(--color-brand); }
+    .how-num { font-size: clamp(4rem, 2rem + 4vw, 6rem); transition: color 300ms var(--ease-out-power3); }
+    .how-step-phone { display: none; }
+    .how-phone { display: block; position: relative; height: min(40rem, 78svh); aspect-ratio: 9 / 19.2; justify-self: center; }
+    .how-halo { position: absolute; inset: -20%; background: radial-gradient(closest-side, rgb(89 60 251 / 0.35), transparent); }
+    .how-layer { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity 500ms var(--ease-out-power3), transform 500ms var(--ease-out-power3); }
+    .how-layer.is-active { opacity: 1; transform: none; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px), (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .how-step { grid-template-columns: auto 1fr 260px; align-items: center; }
+    .how-step-phone { grid-column: 3; width: 100%; }
+  }
+</style>

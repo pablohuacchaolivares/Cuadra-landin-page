@@ -49,3 +49,12 @@ export const features = {
     { title: 'Sitio fijo', text: '¿Vas todos los días? Asegura la misma cochera con un plan mensual desde S/ 350.', screen: '06-sitio-fijo', icon: 'calendar_month' },
   ],
 };
+
+export const how = {
+  title: 'Cómo funciona',
+  steps: [
+    { n: '1', title: 'Busca.', text: 'Escribe a dónde vas y cuándo.', screen: '01-busqueda-mapa' },
+    { n: '2', title: 'Reserva.', text: 'Elige tu cochera, revisa el total y paga.', screen: '04-pago' },
+    { n: '3', title: 'Cuadra.', text: 'Llega, muestra tu ticket y estaciona.', screen: '05-ticket' },
+  ],
+};
