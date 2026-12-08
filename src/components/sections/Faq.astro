@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+import { faq } from '../../data/content';
+---
+<section id="preguntas" class="faq" aria-labelledby="faq-title">
+  <div class="container-site faq-grid">
+    <h2 id="faq-title" class="faq-title text-h2">{faq.title}</h2>
+    <div class="faq-list" data-faq>
+      {faq.items.map((item, i) => (
+        <div class="faq-item">
+          <h3>
+            <button type="button" class="faq-q" id={`faq-q-${i}`} aria-expanded="false" aria-controls={`faq-a-${i}`}>
+              <span>{item.q}</span>
+              <Icon name="add" size={24} class="faq-icon" />
+            </button>
+          </h3>
+          <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden>
+            <p>{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-faq]');
+  if (list) {
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('.faq-q')];
+    const toggle = (btn: HTMLButtonElement, open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      const panel = document.getElementById(btn.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !open;
+    };
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      buttons.forEach((b) => toggle(b, b === btn ? open : false));
+    }));
+  }
+</script>
+
+<style>
+  .faq { background: var(--color-surface-dark); padding-block: var(--spacing-section); }
+  .faq-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 1024px) { .faq-grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; } .faq-title { position: sticky; top: 7rem; } }
+  .faq-title { max-width: 12ch; }
+  .faq-item { border-bottom: 1px solid var(--color-line-dark); }
+  .faq-item:first-child { border-top: 1px solid var(--color-line-dark); }
+  .faq-q { width: 100%; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; color: inherit; background: none; border: 0; cursor: pointer; transition: color 200ms var(--ease-out-power3); }
+  .faq-q:hover { color: var(--color-brand-light); }
+  .faq-q :global(.faq-icon) { flex: none; color: var(--color-brand-light); transition: transform 250ms var(--ease-out-power3); }
+  .faq-q[aria-expanded='true'] :global(.faq-icon) { transform: rotate(45deg); }
+  .faq-a p { padding: 0 2.5rem 1.5rem 0; color: var(--color-muted-dark); font-size: var(--text-lead); line-height: 1.5; max-width: 60ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-a:not([hidden]) { animation: faq-in 250ms var(--ease-out-power3); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } }
+  }
+</style>

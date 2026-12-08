@@ -58,3 +58,30 @@ export const how = {
     { n: '3', title: 'Cuadra.', text: 'Llega, muestra tu ticket y estaciona.', screen: '05-ticket' },
   ],
 };
+
+export const owners = {
+  title: '¿Tu cochera está vacía todo el día? Ponla a trabajar.',
+  text: 'Publicar es gratis. Tú pones el horario y el precio; Cuadra cobra una comisión del 15 % solo cuando te reservan.',
+  cta: 'Publica tu cochera',
+};
+
+export const faq = {
+  title: 'Preguntas y respuestas',
+  items: [
+    { q: '¿Qué es Cuadra?', a: 'Una app para reservar por horas cocheras de propietarios en Lima, antes de salir.' },
+    { q: '¿Cuánto cuesta?', a: 'Cada propietario define su precio y ves el total antes de pagar. Hay cocheras desde S/ 5 la hora. Descargar la app es gratis.' },
+    { q: '¿Cómo sé que la cochera es segura?', a: 'Cada publicación muestra sus características de seguridad y fotos de la entrada, el espacio y el acceso. Los propietarios verifican su identidad.' },
+    { q: '¿Cómo pago?', a: 'Con Yape, Plin o tarjeta de crédito o débito, desde la app.' },
+    { q: '¿Puedo cancelar una reserva?', a: 'Sí. Puedes cancelar gratis hasta una hora antes de que empiece.' },
+    { q: '¿En qué distritos está disponible?', a: 'En Miraflores, San Isidro y La Molina. Pronto en más distritos.' },
+    { q: '¿Puedo alquilar mi cochera?', a: 'Sí. Publicar es gratis y Cuadra cobra el 15 % de cada reserva.' },
+    { q: '¿Funciona en iOS y Android?', a: 'Sí, Cuadra está pensada para los dos.' },
+  ],
+};
+
+export const download = {
+  title: 'Tu sitio ya te está esperando.',
+  lead: 'Sal de casa con el estacionamiento resuelto.',
+  appStore: { small: 'Descárgala en', label: 'App Store' },
+  googlePlay: { small: 'Disponible en', label: 'Google Play' },
+};

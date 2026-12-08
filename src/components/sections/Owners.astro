@@ -1,0 +1,27 @@
+---
+import Scene from '../ui/Scene.astro';
+import { owners } from '../../data/content';
+---
+<section id="propietarios" class="owners" aria-labelledby="owners-title">
+  <div class="container-site owners-grid">
+    <div class="owners-copy">
+      <h2 id="owners-title" class="owners-title text-h2">{owners.title}</h2>
+      <p class="owners-text">{owners.text}</p>
+      <button type="button" class="btn btn-outline-dark link-inert" title="Disponible pronto">{owners.cta}</button>
+    </div>
+    <div class="owners-media">
+      <Scene name="owners-cochera" fallback="garage-day" sizes="(min-width: 1024px) 50vw, 100vw" class="owners-scene" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .owners { background: var(--color-surface-light); color: var(--color-ink); padding-block: var(--spacing-section); }
+  .owners-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 1024px) { .owners-grid { grid-template-columns: 1fr 1fr; } }
+  .owners-title { max-width: 15ch; }
+  .owners-text { margin: 1.5rem 0 2rem; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted-light); max-width: 40ch; }
+  .owners-media { border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+  .owners-media :global(.scene) { position: absolute; inset: 0; }
+  .owners-media :global(.scene-img) { width: 100%; height: 100%; object-fit: cover; }
+</style>
