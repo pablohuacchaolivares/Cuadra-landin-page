@@ -1,0 +1,11 @@
+{
+  "title": "Llegar y estacionar. Así de simple.",
+  "label": "Reseñas de ejemplo",
+  "items": [
+    { "quote": "Antes manejaba todo el camino pensando dónde iba a dejar el carro. Ahora salgo de casa con la cochera reservada.", "name": "Andrea M.", "detail": "maneja a San Isidro" },
+    { "quote": "Lo que me convenció fueron las fotos de la entrada y saber que era techada. Dejo el carro tranquilo.", "name": "Luis R.", "detail": "Miraflores" },
+    { "quote": "Pago con Yape y sé el total antes de salir. Se acabó el cobro por minuto.", "name": "Camila T.", "detail": "La Molina" },
+    { "quote": "Tengo sitio fijo cerca de la oficina. La misma cochera, todos los días.", "name": "Diego P.", "detail": "San Isidro" },
+    { "quote": "Mi cochera estaba vacía de 8 a 6. Ahora se paga sola.", "name": "Rosa V.", "detail": "propietaria en Miraflores" }
+  ]
+}
