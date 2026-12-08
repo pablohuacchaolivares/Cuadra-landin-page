@@ -25,7 +25,7 @@ Se descargan en el build a `public/media/film/` y avanzan con el scroll (`src/co
 | --- | --- | --- | --- | --- |
 | `film-1-portada-interior.mp4` | 2,8 MB | d070b639-4079-4127-9617-e7af35962205 | `hero-desktop` → `interior-carro` | Push-in hacia el sedán, entra por el parabrisas al asiento del conductor |
 | `film-2-arranque-trafico.mp4` | 3,0 MB | 37d02f3b-4e95-41ad-bcd8-51daaded75cc | `interior-carro` → `story-01-vueltas` | El carro arranca y entra al tráfico de la mañana |
-| `film-3-sunroof-aerea.mp4` | 4,3 MB | e4ee779c-d4f3-4c38-bc82-7fa7328cd683 | `story-01-vueltas` → `story-02-lima` | Sale por el sunroof y sube a la vista aérea |
+| `film-3-sunroof-aerea-v2.mp4` | 5,1 MB | 159b5d41-16ac-4565-ac6e-19f2475c6da4 | `story-01-vueltas` → `story-02-lima` | Mira al techo, sale por el sunroof y sube en vertical hasta la vista aérea (la v1, e4ee779c, no salía por el sunroof) |
 | `film-4-pines-cochera.mp4` | 4,3 MB | 95803d99-48f8-435a-b616-e9981c0fecbb | `story-02-lima` → `story-03-cochera` | Baja desde la vista aérea hasta la cochera abierta |
 
 Cuadro clave nuevo `interior-carro` (solo para los clips, no se publica): job 6ae11b28-c79e-4bb7-bfe9-9d641066f9a2, GPT Image 2.6 con `hero-desktop` como referencia: vista del conductor dentro del sedán estacionado frente a la casa, hora azul.
