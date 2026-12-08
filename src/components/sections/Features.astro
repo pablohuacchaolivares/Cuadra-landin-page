@@ -1,0 +1,93 @@
+---
+import Phone from '../ui/Phone.astro';
+import Icon from '../ui/Icon.astro';
+import { features } from '../../data/content';
+const screens = [...new Set(features.items.map((f) => f.screen))];
+---
+<section id="funciones" class="features" aria-labelledby="features-title">
+  <div class="container-site">
+    <h2 id="features-title" class="features-title text-h2">{features.title}</h2>
+
+    <!-- Desktop: teléfono fijo al centro que cambia de pantalla -->
+    <div class="features-desk" data-features>
+      <div class="features-phone" aria-hidden="true">
+        {screens.map((s, i) => (
+          <div class:list={['features-layer', { 'is-active': i === 0 }]} data-screen={s}>
+            <Phone screen={s} sizes="320px" />
+          </div>
+        ))}
+      </div>
+      {features.items.map((f, i) => (
+        <article class:list={['feature-row', i % 2 ? 'is-right' : 'is-left', { 'is-active': i === 0 }]} data-screen={f.screen} style={`grid-row:${i + 1}`}>
+          <span class="feature-icon"><Icon name={f.icon} size={24} /></span>
+          <h3 class="feature-name">{f.title}</h3>
+          <p class="feature-text">{f.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Mobile y movimiento reducido: tarjetas apiladas -->
+    <ul class="features-cards" role="list">
+      {features.items.map((f) => (
+        <li class="feature-card">
+          <div class="feature-card-copy">
+            <span class="feature-icon"><Icon name={f.icon} size={24} /></span>
+            <h3 class="feature-name">{f.title}</h3>
+            <p class="feature-text">{f.text}</p>
+          </div>
+          <div class="feature-card-phone"><Phone screen={f.screen} sizes="(min-width: 768px) 260px, 60vw" /></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-features]');
+  if (root) {
+    const rows = [...root.querySelectorAll<HTMLElement>('.feature-row')];
+    const layers = [...root.querySelectorAll<HTMLElement>('.features-layer')];
+    const activate = (row: HTMLElement) => {
+      rows.forEach((r) => r.classList.toggle('is-active', r === row));
+      layers.forEach((l) => l.classList.toggle('is-active', l.dataset.screen === row.dataset.screen));
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) activate(e.target as HTMLElement); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach((r) => io.observe(r));
+  }
+</script>
+
+<style>
+  .features { background: var(--color-surface-dark); padding-block: var(--spacing-section); }
+  .features-title { max-width: 16ch; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+
+  .feature-icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: rgb(89 60 251 / 0.16); color: var(--color-brand-light); margin-bottom: 1.25rem; }
+  .feature-name { font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); margin-bottom: 0.75rem; }
+  .feature-text { color: var(--color-muted-dark); font-size: var(--text-lead); line-height: 1.5; max-width: 34ch; }
+
+  /* Tarjetas (mobile por defecto) */
+  .features-desk { display: none; }
+  .features-cards { display: grid; gap: 1.25rem; }
+  .feature-card { display: grid; gap: 1.75rem; padding: 1.75rem 1.5rem 0; border-radius: var(--radius-xl); background: linear-gradient(180deg, var(--color-night-3), rgb(27 16 96 / 0.55)); border: 1px solid var(--color-line-dark); overflow: hidden; }
+  .feature-card-phone { width: min(62%, 240px); margin-inline: auto; margin-bottom: -38%; }
+  .feature-card-phone :global(.phone) { box-shadow: 0 -10px 60px rgb(89 60 251 / 0.25); }
+  @media (min-width: 768px) {
+    .features-cards { grid-template-columns: 1fr 1fr; }
+    .feature-card-phone { margin-bottom: -30%; }
+  }
+
+  /* Desktop: grid de tres columnas con teléfono fijo al centro */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .features-cards { display: none; }
+    .features-desk { display: grid; grid-template-columns: 1fr minmax(260px, 320px) 1fr; column-gap: clamp(2rem, 5vw, 5rem); }
+    .features-phone { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: calc(50svh - min(34rem, 80svh) / 2); align-self: start; height: min(34rem, 80svh); aspect-ratio: 9 / 19.2; justify-self: center; }
+    .features-layer { position: absolute; inset: 0; opacity: 0; transform: scale(0.97); transition: opacity 400ms var(--ease-out-power3), transform 400ms var(--ease-out-power3); }
+    .features-layer.is-active { opacity: 1; transform: none; }
+    .feature-row { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; opacity: 0.32; transition: opacity 300ms var(--ease-out-power3); }
+    .feature-row.is-active { opacity: 1; }
+    .feature-row.is-left { grid-column: 1; align-items: flex-end; text-align: right; }
+    .feature-row.is-left .feature-text { margin-left: auto; }
+    .feature-row.is-right { grid-column: 3; }
+  }
+</style>

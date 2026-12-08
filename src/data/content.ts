@@ -37,3 +37,15 @@ export const story = {
     reserved: { price: 'S/ 8', x: 58, y: 84 },
   },
 };
+
+export const features = {
+  title: 'Todo para que manejes tranquilo.',
+  items: [
+    { title: 'Mapa con precios', text: 'Ve las cocheras libres cerca de tu destino y cuánto cuesta cada una.', screen: '01-busqueda-mapa', icon: 'map' },
+    { title: 'Reserva antes de salir', text: 'Elige día y horas desde tu casa. Manejas sabiendo que tu sitio te espera.', screen: '03-reserva-horas', icon: 'event_available' },
+    { title: 'Seguridad a la vista', text: 'Techada, vigilada, con cámaras: lo sabes antes de reservar. Fotos de la entrada, el espacio y el acceso, y propietarios verificados.', screen: '02-detalle-cochera', icon: 'verified_user' },
+    { title: 'Precio cerrado', text: 'El total aparece antes de pagar. Sin cobro por minuto ni sorpresas.', screen: '04-pago', icon: 'receipt_long' },
+    { title: 'Paga como ya pagas', text: 'Con Yape, Plin o tarjeta, desde la app.', screen: '04-pago', icon: 'payments' },
+    { title: 'Sitio fijo', text: '¿Vas todos los días? Asegura la misma cochera con un plan mensual desde S/ 350.', screen: '06-sitio-fijo', icon: 'calendar_month' },
+  ],
+};
