@@ -51,6 +51,22 @@ for (const shot of manifest.app ?? []) {
 }
 console.log('[media] capturas de la app listas');
 
+// 3. Clips de la Story inmersiva (Higgsfield, Cinema Studio 3.0). Se descargan tal cual a public/media/film/.
+// Si falta alguno, la página usa la Story con imágenes fijas.
+const filmDir = path.join(root, 'public/media/film');
+await mkdir(filmDir, { recursive: true });
+for (const clip of manifest.film?.clips ?? []) {
+  const out = path.join(filmDir, `${clip.name}.mp4`);
+  if (await exists(out) || !clip.source) continue;
+  try {
+    await writeFile(out, await fetchSource(clip.source));
+    console.log(`[media] ${clip.name}: listo`);
+  } catch (err) {
+    console.warn(`[media] ${clip.name}: no se pudo descargar (${err.message}).`);
+  }
+}
+
+
 // Imagen Open Graph 1200 × 630: hero + logo + titular.
 const ogOut = path.join(root, 'public/og.jpg');
 const heroSrc = path.join(scenesDir, 'hero-desktop-1600.webp');

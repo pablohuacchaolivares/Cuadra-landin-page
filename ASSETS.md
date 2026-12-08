@@ -17,7 +17,18 @@ Sufijo de estilo común a todos los prompts:
 | `owners-cochera` | 1600 × 1200 | 226f1e73-98c0-47eb-9b58-f251d2ac11b6 | Bright daytime photo of an empty, tidy private garage in a Lima house, door open, soft natural light, clean and inviting, neutral tones (sin «deep blacks» ni acentos violeta) |
 | `og.jpg` | 1200 × 630 | Compuesta a partir de `hero-desktop` con logo y titular | — |
 
-Video opcional del hero: no generado todavía.
+## Story inmersiva: clips de video (Higgsfield, Cinema Studio Video 3.0, 720p, 5 s, sin audio)
+
+Se descargan en el build a `public/media/film/` y avanzan con el scroll (`src/components/sections/Film.astro`, tiempos en `film` de `src/data/content.ts`). Si falta alguno, la página usa el hero y la Story con imágenes fijas. Con movimiento reducido también se ve la versión fija.
+
+| Archivo | Peso | Job | Cuadro inicial → final | Prompt |
+| --- | --- | --- | --- | --- |
+| `film-1-portada-interior.mp4` | 2,8 MB | d070b639-4079-4127-9617-e7af35962205 | `hero-desktop` → `interior-carro` | Push-in hacia el sedán, entra por el parabrisas al asiento del conductor |
+| `film-2-arranque-trafico.mp4` | 3,0 MB | 37d02f3b-4e95-41ad-bcd8-51daaded75cc | `interior-carro` → `story-01-vueltas` | El carro arranca y entra al tráfico de la mañana |
+| `film-3-sunroof-aerea.mp4` | 4,3 MB | e4ee779c-d4f3-4c38-bc82-7fa7328cd683 | `story-01-vueltas` → `story-02-lima` | Sale por el sunroof y sube a la vista aérea |
+| `film-4-pines-cochera.mp4` | 4,3 MB | 95803d99-48f8-435a-b616-e9981c0fecbb | `story-02-lima` → `story-03-cochera` | Baja desde la vista aérea hasta la cochera abierta |
+
+Cuadro clave nuevo `interior-carro` (solo para los clips, no se publica): job 6ae11b28-c79e-4bb7-bfe9-9d641066f9a2, GPT Image 2.6 con `hero-desktop` como referencia: vista del conductor dentro del sedán estacionado frente a la casa, hora azul.
 
 ## Capturas de la app (Figma «Cuadra – Sistema de diseño»)
 

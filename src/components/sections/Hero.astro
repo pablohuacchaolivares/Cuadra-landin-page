@@ -2,8 +2,11 @@
 import Scene from '../ui/Scene.astro';
 import ParkingPin from '../ui/ParkingPin.astro';
 import { hero } from '../../data/content';
+/** Con la Story inmersiva activa, este hero solo se ve con movimiento reducido: sufijo para no repetir ids. */
+interface Props { idSuffix?: string }
+const { idSuffix = '' } = Astro.props;
 ---
-<section id="top" class="hero relative isolate flex h-[100svh] min-h-[620px] overflow-hidden" aria-labelledby="hero-title">
+<section class="hero relative isolate flex h-[100svh] min-h-[620px] overflow-hidden" aria-labelledby={`hero-title${idSuffix}`}>
   <Scene name="hero-desktop" mobile="hero-mobile" eager sizes="100vw" class="hero-scene" />
   <div class="hero-shade" aria-hidden="true"></div>
 
@@ -11,8 +14,8 @@ import { hero } from '../../data/content';
     <ParkingPin price={hero.pin.price} class="hero-pin" style={`--x-m:${hero.pin.mobile.x}%;--y-m:${hero.pin.mobile.y}%;--x-d:${hero.pin.desktop.x}%;--y-d:${hero.pin.desktop.y}%`} />
   </div>
 
-  <div id="contenido" class="container-site hero-content relative z-10 flex flex-col pt-24 md:justify-center md:pt-20">
-    <h1 id="hero-title" class="text-display max-w-[11ch] font-bold">
+  <div id={`contenido${idSuffix}`} class="container-site hero-content relative z-10 flex flex-col pt-24 md:justify-center md:pt-20">
+    <h1 id={`hero-title${idSuffix}`} class="text-display max-w-[11ch] font-bold">
       <span class="hero-line">Cuadra el carro</span>
       <span class="hero-line">antes de salir.</span>
     </h1>

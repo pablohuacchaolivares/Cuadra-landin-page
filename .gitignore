@@ -4,6 +4,7 @@ dist/
 .vercel/
 # Generado por scripts/prepare-media.mjs en cada build
 public/media/scenes/
+public/media/film/
 public/media/app/*.webp
 .DS_Store
 public/og.jpg

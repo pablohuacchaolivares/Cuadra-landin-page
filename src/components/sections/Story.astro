@@ -16,12 +16,16 @@ const blocksOf = (m: RouteMap) => {
     for (let c = 0; c * m.pitch < m.w; c++) out.push({ x: c * m.pitch, y: r * m.pitch, garage: c === m.garage.col && r === m.garage.row });
   return out;
 };
+interface Props { part?: 'all' | 'tense' | 'turn' }
+const { part = 'all' } = Astro.props;
+const showTense = part !== 'turn';
+const showTurn = part !== 'tense';
 const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cuadra-motion.mp4'));
 ---
-<section id="historia" class="story relative" aria-labelledby="story-title">
-  <h2 id="story-title" class="sr-only">El problema empieza al salir de casa</h2>
+<section id={part === 'turn' ? 'giro' : 'historia'} class="story relative" aria-labelledby={part === 'turn' ? undefined : `story-title-${part}`} aria-label={part === 'turn' ? story.turn.title : undefined}>
+  {showTense && <h2 id={`story-title-${part}`} class="sr-only">El problema empieza al salir de casa</h2>}
 
-  {story.moments.map((m, i) => (
+  {showTense && story.moments.map((m, i) => (
     <article class="moment moment-tense" data-reveal>
       <Scene name={m.scene} fallback={m.fallback as any} sizes="100vw" class="moment-scene" />
       <div class="moment-shade" aria-hidden="true"></div>
@@ -44,7 +48,7 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
     </article>
   ))}
 
-  <article class="moment moment-turn" data-reveal>
+  {showTurn && <article class="moment moment-turn" data-reveal>
     <div class="turn-map" aria-hidden="true">
       <div class="turn-glow"></div>
       {(['desk', 'mob'] as const).map((k) => {
@@ -76,7 +80,7 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
       <p class="eyebrow moment-time turn-time">{story.turn.time}</p>
       <h3 class="moment-title turn-title">{story.turn.title}</h3>
     </div>
-  </article>
+  </article>}
 
   {hasBrandVideo && (
     <div class="brand-motion">

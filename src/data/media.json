@@ -97,5 +97,29 @@
     360,
     720,
     1080
-  ]
+  ],
+  "film": {
+    "clips": [
+      {
+        "name": "film-1-portada-interior",
+        "job": "d070b639-4079-4127-9617-e7af35962205",
+        "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_170323_d070b639-4079-4127-9617-e7af35962205.mp4"
+      },
+      {
+        "name": "film-2-arranque-trafico",
+        "job": "37d02f3b-4e95-41ad-bcd8-51daaded75cc",
+        "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_170323_37d02f3b-4e95-41ad-bcd8-51daaded75cc.mp4"
+      },
+      {
+        "name": "film-3-sunroof-aerea",
+        "job": "e4ee779c-d4f3-4c38-bc82-7fa7328cd683",
+        "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_170322_e4ee779c-d4f3-4c38-bc82-7fa7328cd683.mp4"
+      },
+      {
+        "name": "film-4-pines-cochera",
+        "job": "95803d99-48f8-435a-b616-e9981c0fecbb",
+        "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_170323_95803d99-48f8-435a-b616-e9981c0fecbb.mp4"
+      }
+    ]
+  }
 }

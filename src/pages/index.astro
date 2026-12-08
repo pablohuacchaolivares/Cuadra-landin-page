@@ -9,13 +9,33 @@ import Reviews from '../components/sections/Reviews.astro';
 import Owners from '../components/sections/Owners.astro';
 import Faq from '../components/sections/Faq.astro';
 import Download from '../components/sections/Download.astro';
+import Film from '../components/sections/Film.astro';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import media from '../data/media.json';
 import Footer from '../components/sections/Footer.astro';
+// La Story inmersiva se activa solo si están los cuatro clips (se descargan en el build).
+const hasFilm = media.film.clips.every((c) => existsSync(path.join(process.cwd(), 'public/media/film', `${c.name}.mp4`)));
 ---
 <Base>
   <Header />
-  <main>
-    <Hero />
-    <Story />
+  <main class="relative">
+    <div id="top" class="hero-sentinel" aria-hidden="true"></div>
+    {hasFilm ? (
+      <>
+        <Film />
+        <div class="film-fallback">
+          <Hero idSuffix="-estatico" />
+          <Story part="tense" />
+        </div>
+        <Story part="turn" />
+      </>
+    ) : (
+      <>
+        <Hero />
+        <Story />
+      </>
+    )}
     <Features />
     <HowItWorks />
     <Reviews />
@@ -25,3 +45,12 @@ import Footer from '../components/sections/Footer.astro';
   </main>
   <Footer />
 </Base>
+
+<style is:global>
+  .hero-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 100svh; pointer-events: none; }
+  .film-fallback { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .film { display: none; }
+    .film-fallback { display: block; }
+  }
+</style>

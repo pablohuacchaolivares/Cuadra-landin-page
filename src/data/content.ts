@@ -79,3 +79,28 @@ export const download = {
   appStore: { small: 'Descárgala en', label: 'App Store' },
   googlePlay: { small: 'Disponible en', label: 'Google Play' },
 };
+
+/**
+ * Story inmersiva: cuatro clips de Higgsfield que avanzan con el scroll.
+ * p = progreso del scroll en la sección (0–1). Cada tramo lleva el video de t0 a t1 (segundos del clip).
+ * Los textos aparecen dentro de su rango [in, out].
+ */
+export const film = {
+  heightSvh: 900,
+  segments: [
+    { p0: 0.0, p1: 0.18, clip: 0, t0: 0, t1: 5 },   // portada → interior del carro
+    { p0: 0.18, p1: 0.36, clip: 1, t0: 0, t1: 5 },  // arranca y llega al tráfico
+    { p0: 0.36, p1: 0.42, clip: 1, t0: 5, t1: 5 },  // pausa en el tráfico
+    { p0: 0.42, p1: 0.58, clip: 2, t0: 0, t1: 5 },  // sale por el sunroof y sube
+    { p0: 0.58, p1: 0.8, clip: 2, t0: 5, t1: 5 },   // vista aérea: cifras y pines
+    { p0: 0.8, p1: 1.0, clip: 3, t0: 0, t1: 5 },    // baja a la cochera abierta
+  ],
+  layers: { hero: [0, 0.05], m1: [0.21, 0.43], m2: [0.6, 0.73], m3: [0.74, 1.01] },
+  /** Pines de cocheras sobre la vista aérea (% del cuadro de video 16:9). El primero es la cochera a la que se baja. */
+  pins: [
+    { x: 57, y: 58, main: true }, { x: 72, y: 30 }, { x: 85, y: 62 }, { x: 30, y: 74 }, { x: 90, y: 38 },
+    { x: 47, y: 77 }, { x: 67, y: 44 }, { x: 63, y: 87 },
+  ],
+  pinsIn: 0.7,
+  pinsOut: 0.86,
+};

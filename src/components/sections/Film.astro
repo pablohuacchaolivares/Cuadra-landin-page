@@ -1,0 +1,228 @@
+---
+// Story inmersiva: portada → interior del carro → tráfico → vista aérea con pines → cochera.
+// Cuatro clips de Higgsfield que avanzan con el scroll (sin reproducir solos). Con movimiento
+// reducido esta sección se oculta y se ve el hero + la Story con imágenes fijas.
+import Scene from '../ui/Scene.astro';
+import ParkingPin from '../ui/ParkingPin.astro';
+import Icon from '../ui/Icon.astro';
+import media from '../../data/media.json';
+import { hero, story, film } from '../../data/content';
+const clips = media.film.clips.map((c) => `/media/film/${c.name}.mp4`);
+const [m1, m2, m3] = story.moments;
+const cfg = { segments: film.segments, layers: film.layers, pinsIn: film.pinsIn, pinsOut: film.pinsOut };
+---
+<section class="film" data-film style={`--film-h:${film.heightSvh}svh`} aria-labelledby="hero-title">
+  <div class="film-stage">
+    <Scene name="hero-desktop" eager sizes="100vw" class="film-poster" />
+    {clips.map((src, i) => (
+      <video class="film-video" data-clip={i} data-src={src} muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    ))}
+    <div class="film-shade" aria-hidden="true"></div>
+
+    <div class="film-frame" aria-hidden="true">
+      {film.pins.map((p, i) => (
+        p.main ? (
+          <ParkingPin price={hero.pin.price} class="film-pin film-pin-main" style={`left:${p.x}%;top:${p.y}%;--i:${i}`} />
+        ) : (
+          <span class="film-pin film-pin-dot" style={`left:${p.x}%;top:${p.y}%;--i:${i}`}><Icon name="garage_home" size={20} /></span>
+        )
+      ))}
+    </div>
+
+    <div class="film-layer film-hero" data-layer="hero">
+      <div id="contenido" class="container-site film-hero-body">
+        <h1 id="hero-title" class="text-display max-w-[11ch] font-bold">
+          <span class="hero-line">Cuadra el carro</span>
+          <span class="hero-line">antes de salir.</span>
+        </h1>
+        <p class="hero-lead mt-5 max-w-[34ch] text-lead text-muted-dark md:mt-7">{hero.lead}</p>
+        <div class="hero-ctas mt-7 flex flex-wrap items-center gap-3 md:mt-9">
+          <a class="btn btn-primary" href="#descargar">{hero.primary}</a>
+          <a class="btn btn-ghost film-secondary" href="#como-funciona">{hero.secondary}</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sr-only">El problema empieza al salir de casa</h2>
+    <div class="film-layer film-moment" data-layer="m1">
+      <div class="container-site">
+        <p class="eyebrow film-time">{m1.time}</p>
+        <h3 class="film-title">{m1.title}</h3>
+      </div>
+    </div>
+    <div class="film-layer film-moment" data-layer="m2">
+      <div class="container-site">
+        <p class="eyebrow film-time">{m2.time}</p>
+        <h3 class="film-title">{m2.title}</h3>
+        <div class="film-stats">
+          <p class="film-stats-lead">{story.statsLead}</p>
+          <ul class="film-stats-list">
+            {story.stats.map((s) => <li><strong>{s.value}</strong><span>{s.text}</span></li>)}
+          </ul>
+          <p class="film-stats-source">{story.source}</p>
+        </div>
+      </div>
+    </div>
+    <div class="film-layer film-moment film-moment-top" data-layer="m3">
+      <div class="container-site">
+        <h3 class="film-title">{m3.title}</h3>
+        <p class="film-sub">{m3.body}</p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-film-config set:html={JSON.stringify(cfg)} />
+</section>
+
+<style>
+  .film { position: relative; height: var(--film-h); background: var(--color-night-2); }
+  .film-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+  .film-stage :global(.film-poster) { position: absolute; inset: 0; }
+  .film-stage :global(.film-poster .scene-img) { width: 100%; height: 100%; }
+  .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; opacity: 0; }
+  .film-video.is-active { opacity: 1; }
+  .film-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgb(5 4 15 / 0.7) 0%, rgb(5 4 15 / 0.15) 30%, rgb(5 4 15 / 0.15) 55%, rgb(5 4 15 / 0.85) 100%); }
+  @media (min-width: 768px) {
+    .film-shade { background:
+      linear-gradient(90deg, rgb(5 4 15 / 0.8) 0%, rgb(5 4 15 / 0.4) 36%, transparent 62%),
+      linear-gradient(180deg, rgb(5 4 15 / 0.45) 0%, transparent 24%, transparent 70%, rgb(5 4 15 / 0.75) 100%); }
+  }
+
+  /* Cuadro 16:9 que cubre la pantalla igual que el video, para fijar los pines sobre la imagen. */
+  .film-frame { position: absolute; pointer-events: none; }
+  :global(.film-pin) { position: absolute; opacity: 0; transform: translateY(-12px) scale(0.7); transition: opacity 400ms var(--ease-out-power3), transform 400ms var(--ease-out-power3); transition-delay: calc(var(--i) * 90ms); }
+  .film-pin-dot { translate: -50% -50%; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; color: var(--color-ink); background: var(--color-surface-light); box-shadow: 0 8px 24px rgb(0 0 0 / 0.45); }
+  :global(.film-pin-main) { translate: -50% -100%; }
+  .film-frame.pins-in :global(.film-pin) { opacity: 1; transform: none; }
+  .film-frame.pins-focus :global(.film-pin-dot) { opacity: 0; transform: scale(0.6); transition-delay: 0ms; }
+  .film-frame.pins-focus :global(.film-pin-main) { transform: scale(1.15); }
+
+  .film-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: clamp(3rem, 9vh, 6rem); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+  .film-layer > * { width: 100%; }
+  .film-hero { align-items: flex-start; padding-top: 6rem; opacity: 1; visibility: visible; }
+  @media (min-width: 768px) { .film-hero { align-items: center; padding: 5rem 0 0; } }
+  .film-moment-top { align-items: flex-start; padding-top: clamp(6rem, 14vh, 9rem); }
+  .film-secondary { background: var(--color-glass); border-color: rgb(237 237 237 / 0.55); backdrop-filter: blur(10px); }
+  @media (min-width: 768px) { .film-secondary { background: rgb(18 18 20 / 0.35); border-color: var(--color-line-dark); } }
+  .hero-line { display: block; animation: line-in 600ms var(--ease-out-power3) both; }
+  .hero-line:nth-child(1) { animation-delay: 650ms; }
+  .hero-line:nth-child(2) { animation-delay: 760ms; }
+  .hero-lead { animation: line-in 600ms var(--ease-out-power3) 900ms both; }
+  .hero-ctas { animation: line-in 600ms var(--ease-out-power3) 1000ms both; }
+  @keyframes line-in { from { opacity: 0.001; transform: translateY(24px); } }
+
+  .film-time { color: var(--color-surface-light); opacity: 0.85; }
+  .film-title { margin-top: 0.875rem; max-width: 16ch; font-size: var(--text-h2); line-height: 0.96; letter-spacing: -0.035em; text-shadow: 0 2px 30px rgb(0 0 0 / 0.5); }
+  .film-sub { margin-top: 1rem; font-size: var(--text-lead); color: var(--color-muted-dark); max-width: 30ch; }
+  .film-stats { margin-top: 1.75rem; }
+  .film-stats-lead { font-size: 0.9375rem; color: var(--color-muted-dark); }
+  .film-stats-list { margin-top: 0.75rem; display: grid; gap: 0.75rem; }
+  @media (min-width: 768px) { .film-stats-list { grid-template-columns: repeat(3, minmax(0, 220px)); gap: 2rem; } }
+  .film-stats-list li { display: flex; align-items: baseline; gap: 0.75rem; }
+  @media (min-width: 768px) { .film-stats-list li { flex-direction: column; gap: 0.25rem; } }
+  .film-stats-list strong { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; min-width: 4.5ch; }
+  .film-stats-list span { font-size: 0.9375rem; line-height: 1.35; color: var(--color-muted-dark); }
+  .film-stats-source { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--color-muted-dark); }
+</style>
+
+<script>
+  type Seg = { p0: number; p1: number; clip: number; t0: number; t1: number };
+  type Cfg = { segments: Seg[]; layers: Record<string, [number, number]>; pinsIn: number; pinsOut: number };
+
+  const root = document.querySelector<HTMLElement>('[data-film]');
+  if (root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cfg: Cfg = JSON.parse(root.querySelector('[data-film-config]')!.textContent!);
+    const stage = root.querySelector<HTMLElement>('.film-stage')!;
+    const videos = [...root.querySelectorAll<HTMLVideoElement>('.film-video')];
+    const frame = root.querySelector<HTMLElement>('.film-frame')!;
+    const layers = [...root.querySelectorAll<HTMLElement>('[data-layer]')];
+    const FADE = 0.025;
+    let loaded = false;
+    let visible = false;
+    let raf = 0;
+    let smooth = 0; // progreso suavizado
+    const ready = new Set<number>();
+
+    // Carga los clips cuando el usuario empieza a bajar (la portada carga primero).
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      videos.forEach((v, i) => {
+        v.src = v.dataset.src!;
+        v.preload = 'auto';
+        v.addEventListener('loadeddata', () => { ready.add(i); render(true); }, { once: true });
+        v.addEventListener('error', () => ready.delete(i));
+        v.load();
+      });
+    };
+    // iOS solo deja buscar cuadros en un video que se activó una vez.
+    const unlock = () => { videos.forEach((v) => v.play().then(() => v.pause()).catch(() => {})); };
+    window.addEventListener('scroll', load, { once: true, passive: true });
+    window.addEventListener('touchstart', () => { load(); unlock(); }, { once: true, passive: true });
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(load, { timeout: 2500 }); else setTimeout(load, 2500);
+
+    const progress = () => {
+      const r = root.getBoundingClientRect();
+      const travel = r.height - window.innerHeight;
+      return Math.min(Math.max(-r.top / travel, 0), 1);
+    };
+    const segAt = (p: number) => cfg.segments.find((s) => p >= s.p0 && p <= s.p1) ?? cfg.segments[cfg.segments.length - 1];
+
+    // Ubica el cuadro de los pines igual que object-fit: cover; object-position: 60% 50%.
+    const layoutFrame = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      const scale = Math.max(w / 16, h / 9);
+      const fw = 16 * scale, fh = 9 * scale;
+      Object.assign(frame.style, { width: `${fw}px`, height: `${fh}px`, left: `${(w - fw) * 0.6}px`, top: `${(h - fh) * 0.5}px` });
+    };
+
+    const fadeOf = ([a, b]: [number, number], p: number) => {
+      if (p < a || p > b) return 0;
+      const fin = a <= 0 ? 1 : Math.min((p - a) / FADE, 1);
+      const fout = b >= 1 ? 1 : Math.min((b - p) / FADE, 1);
+      return Math.min(fin, fout);
+    };
+
+    const render = (force = false) => {
+      const target = progress();
+      smooth += (target - smooth) * 0.18;
+      if (Math.abs(target - smooth) < 0.0005) smooth = target;
+      const p = smooth;
+      const seg = segAt(p);
+      const k = seg.p1 > seg.p0 ? (p - seg.p0) / (seg.p1 - seg.p0) : 1;
+      const t = seg.t0 + (seg.t1 - seg.t0) * k;
+
+      videos.forEach((v, i) => {
+        const active = i === seg.clip && ready.has(i);
+        v.classList.toggle('is-active', active);
+        if (!active) return;
+        const time = Math.min(t, (v.duration || seg.t1) - 0.04);
+        if ((force || Math.abs(v.currentTime - time) > 0.033) && !v.seeking) v.currentTime = time;
+      });
+
+      for (const el of layers) {
+        const range = cfg.layers[el.dataset.layer!];
+        const o = fadeOf(range, p);
+        el.style.opacity = String(o);
+        el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+        el.style.transform = `translateY(${(1 - o) * 16}px)`;
+      }
+      frame.classList.toggle('pins-in', p >= cfg.pinsIn && p < 0.9);
+      frame.classList.toggle('pins-focus', p >= cfg.pinsOut);
+      return Math.abs(target - smooth) > 0;
+    };
+
+    const loop = () => {
+      const moving = render();
+      raf = visible && moving ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(root);
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', () => { layoutFrame(); kick(); });
+    layoutFrame();
+    smooth = progress();
+    render(true);
+  }
+</script>
