@@ -4,7 +4,11 @@
       "name": "hero-desktop",
       "width": 2400,
       "height": 1350,
-      "widths": [960, 1600, 2400],
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
       "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_145333_832bc4e6-abfb-4a58-980a-f7f24f70fdcd.png",
       "alt": "Un sedán oscuro dobla de noche hacia una calle residencial de Miraflores, con el asfalto mojado y una cochera iluminada a la derecha."
     },
@@ -12,18 +16,90 @@
       "name": "hero-mobile",
       "width": 1080,
       "height": 1920,
-      "widths": [540, 1080],
+      "widths": [
+        540,
+        1080
+      ],
       "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_145335_a408835b-f6e7-4c27-b590-df5f9727580c.png",
       "alt": "Un sedán oscuro con los faros encendidos en una calle mojada de Lima, de noche."
+    },
+    {
+      "name": "story-01-vueltas",
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_150100_accd0905-7586-498d-b558-a755dd21efd5.png",
+      "alt": "Vista desde el asiento del conductor en una mañana gris de Lima: tráfico lento, luces de freno rojas y todos los sitios de la vereda ocupados."
+    },
+    {
+      "name": "story-02-lima",
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_150105_6e04f3c5-b5f4-4b45-819e-73cfb242a4c2.png",
+      "alt": "Vista aérea de las cuadras de Lima al atardecer, con calles llenas de autos y líneas de luces de freno."
+    },
+    {
+      "name": "story-03-cochera",
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_150104_9f3593e0-c71c-45c7-88e8-bc017c4a6e02.png",
+      "alt": "Cochera privada vacía de una casa limeña al anochecer, con la puerta a medio abrir y luz cálida adentro."
+    },
+    {
+      "name": "owners-cochera",
+      "width": 1600,
+      "height": 1200,
+      "widths": [
+        800,
+        1600
+      ],
+      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3M0aK5mKnYNvmNFboI4QRxJXODU/hf_20261208_150103_226f1e73-98c0-47eb-9b58-f251d2ac11b6.png",
+      "alt": "Cochera privada ordenada y vacía, con la puerta abierta y luz natural de día."
     }
   ],
   "app": [
-    { "name": "01-busqueda-mapa", "alt": "Pantalla de Cuadra con el mapa de Miraflores y marcadores de precio por cochera." },
-    { "name": "02-detalle-cochera", "alt": "Pantalla de detalle de una cochera techada en Miraflores, con fotos y características de seguridad." },
-    { "name": "03-reserva-horas", "alt": "Pantalla para elegir el día en un calendario y las horas de entrada y salida." },
-    { "name": "04-pago", "alt": "Pantalla de confirmar y pagar, con el detalle del precio y el total de S/ 18.00." },
-    { "name": "05-ticket", "alt": "Pantalla de reserva confirmada, con la dirección y cómo entrar a la cochera." },
-    { "name": "06-sitio-fijo", "alt": "Pantalla del plan mensual de sitio fijo." }
+    {
+      "name": "01-busqueda-mapa",
+      "alt": "Pantalla de Cuadra con el mapa de Miraflores y marcadores de precio por cochera."
+    },
+    {
+      "name": "02-detalle-cochera",
+      "alt": "Pantalla de detalle de una cochera techada en Miraflores, con fotos y características de seguridad."
+    },
+    {
+      "name": "03-reserva-horas",
+      "alt": "Pantalla para elegir el día en un calendario y las horas de entrada y salida."
+    },
+    {
+      "name": "04-pago",
+      "alt": "Pantalla de confirmar y pagar, con el detalle del precio y el total de S/ 18.00."
+    },
+    {
+      "name": "05-ticket",
+      "alt": "Pantalla de reserva confirmada, con la dirección y cómo entrar a la cochera."
+    },
+    {
+      "name": "06-sitio-fijo",
+      "alt": "Pantalla del plan mensual de sitio fijo."
+    }
   ],
-  "appWidths": [360, 720, 1080]
+  "appWidths": [
+    360,
+    720,
+    1080
+  ]
 }
