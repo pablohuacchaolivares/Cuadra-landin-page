@@ -30,4 +30,3 @@ PNG a 3x (1080 × 2400), sin marco; el marco se dibuja en CSS. Si falta un archi
 | `03-reserva-horas.png` | Flujo 3a · S2 / ¿Cuándo? | 137:356 | Listo |
 | `04-pago.png` | Flujo 4 · P1 / Confirmar y pagar | 169:708 | Listo |
 | `05-ticket.png` | Flujo 4 · P6 / Reserva confirmada | 170:958 | Listo |
-| `06-sitio-fijo.png` | Plan mensual | — | Pendiente: no existe la pantalla en Figma |

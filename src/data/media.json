@@ -91,10 +91,6 @@
     {
       "name": "05-ticket",
       "alt": "Pantalla de reserva confirmada, con la dirección y cómo entrar a la cochera."
-    },
-    {
-      "name": "06-sitio-fijo",
-      "alt": "Pantalla del plan mensual de sitio fijo."
     }
   ],
   "appWidths": [
