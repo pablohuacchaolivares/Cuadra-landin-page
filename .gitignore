@@ -6,3 +6,4 @@ dist/
 public/media/scenes/
 public/media/app/*.webp
 .DS_Store
+public/og.jpg

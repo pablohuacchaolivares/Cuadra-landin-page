@@ -50,3 +50,18 @@ for (const shot of manifest.app ?? []) {
   }
 }
 console.log('[media] capturas de la app listas');
+
+// Imagen Open Graph 1200 × 630: hero + logo + titular.
+const ogOut = path.join(root, 'public/og.jpg');
+const heroSrc = path.join(scenesDir, 'hero-desktop-1600.webp');
+if (await exists(heroSrc)) {
+  const iso = '<path fill="#fff" d="M28 1.4C28 .63 27.37 0 26.6 0H7.7A7.7 7.7 0 0 0 0 7.7v12.6A7.7 7.7 0 0 0 7.7 28h18.9c.77 0 1.4-.63 1.4-1.4v-3.5c0-.77-.63-1.4-1.4-1.4H7.7c-.77 0-1.4-.63-1.4-1.4V7.7c0-.77.63-1.4 1.4-1.4h18.9c.77 0 1.4-.63 1.4-1.4V1.4Z"/><path fill="#fff" d="M11.55 9.1h-.7c-.58 0-1.05.47-1.05 1.05v7.7c0 .58.47 1.05 1.05 1.05h.7c.58 0 1.05-.47 1.05-1.05v-7.7c0-.58-.47-1.05-1.05-1.05Z"/>';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#05040F" stop-opacity=".92"/><stop offset=".6" stop-color="#05040F" stop-opacity=".2"/><stop offset="1" stop-color="#05040F" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1200" height="630" fill="url(#g)"/>
+    <g transform="translate(72 72) scale(1.6)">${iso}</g>
+    <text x="72" y="380" font-family="DM Sans, sans-serif" font-weight="700" font-size="84" letter-spacing="-2.5" fill="#EDEDED">Cuadra el carro</text>
+    <text x="72" y="470" font-family="DM Sans, sans-serif" font-weight="700" font-size="84" letter-spacing="-2.5" fill="#EDEDED">antes de salir.</text>
+  </svg>`;
+  await sharp(heroSrc).resize(1200, 630, { fit: 'cover', position: 'right' }).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 82 }).toFile(ogOut);
+}
