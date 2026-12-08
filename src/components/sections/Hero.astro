@@ -1,6 +1,5 @@
 ---
 import Scene from '../ui/Scene.astro';
-import Phone from '../ui/Phone.astro';
 import ParkingPin from '../ui/ParkingPin.astro';
 import { hero } from '../../data/content';
 ---
@@ -24,9 +23,6 @@ import { hero } from '../../data/content';
     </div>
   </div>
 
-  <div class="hero-phone" aria-hidden="true">
-    <Phone screen="01-busqueda-mapa" sizes="(min-width: 768px) 300px, 40vw" />
-  </div>
 </section>
 
 <style>
@@ -39,7 +35,8 @@ import { hero } from '../../data/content';
       linear-gradient(180deg, rgb(5 4 15 / 0.5) 0%, transparent 22%, transparent 78%, var(--color-surface-dark) 100%); }
     :global(.hero-scene) { --scene-pos: 62% 55%; }
   }
-  .hero-markers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .hero-markers { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; }
+  @media (min-width: 768px) { .hero-markers { display: block; } }
   :global(.hero-pin) { position: absolute; left: var(--x-m); top: var(--y-m); translate: -50% -100%; animation: pin-drop 650ms var(--ease-out-power3) 1150ms both; }
   @media (min-width: 768px) { :global(.hero-pin) { left: var(--x-d); top: var(--y-d); } }
   @keyframes pin-drop { from { opacity: 0; transform: translateY(-28px) scale(0.9); } }
@@ -55,13 +52,8 @@ import { hero } from '../../data/content';
   .hero-ctas { animation: line-in 600ms var(--ease-out-power3) 1000ms both; }
   @keyframes line-in { from { opacity: 0.001; transform: translateY(24px); } }
 
-  .hero-phone { position: absolute; z-index: 3; right: -6vw; bottom: -40vw; width: 40vw; max-width: 200px; rotate: -12deg; animation: phone-in 900ms var(--ease-out-power3) 1200ms both; }
-  @media (min-width: 768px) {
-    .hero-phone { right: max(2vw, calc((100vw - 1320px) / 2 - 40px)); bottom: -24%; width: clamp(220px, 20vw, 290px); max-width: none; rotate: -10deg; }
-  }
-  @keyframes phone-in { from { opacity: 0; transform: translate(18%, 22%); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-line, .hero-lead, .hero-ctas, .hero-phone, :global(.hero-pin) { animation: none !important; opacity: 1; }
+    .hero-line, .hero-lead, .hero-ctas, :global(.hero-pin) { animation: none !important; opacity: 1; }
   }
 </style>

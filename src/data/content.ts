@@ -30,11 +30,6 @@ export const story = {
   turn: {
     time: '7:50 a. m.',
     title: 'Con Cuadra, sales de casa con el sitio resuelto.',
-    markers: [
-      { price: 'S/ 5', x: 20, y: 52 }, { price: 'S/ 6', x: 74, y: 46 }, { price: 'S/ 7', x: 78, y: 68 },
-      { price: 'S/ 6', x: 26, y: 82 }, { price: 'S/ 9', x: 46, y: 62 },
-    ],
-    reserved: { price: 'S/ 8', x: 58, y: 84 },
   },
 };
 

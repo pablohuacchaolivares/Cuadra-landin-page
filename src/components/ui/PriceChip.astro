@@ -1,9 +1,0 @@
----
-// Marcador de precio de la app (PriceMarker) en estado normal.
-interface Props { price: string; class?: string; style?: string }
-const { price, class: className = '', style } = Astro.props;
----
-<span class:list={['price-chip', className]} style={style}>{price}</span>
-<style>
-  .price-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 3.75rem; height: 2.25rem; padding: 0 0.75rem; border-radius: var(--radius-pill); background: var(--color-surface-light); color: var(--color-ink); font-weight: 700; font-size: 0.875rem; box-shadow: 0 10px 24px -8px rgb(5 4 15 / 0.8); }
-</style>

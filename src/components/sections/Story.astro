@@ -2,9 +2,20 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import Scene from '../ui/Scene.astro';
-import PriceChip from '../ui/PriceChip.astro';
-import ParkingPin from '../ui/ParkingPin.astro';
 import { story } from '../../data/content';
+// Mapa del giro: manzanas en rejilla, una ruta violeta por las calles y la cochera de destino.
+type RouteMap = { w: number; h: number; pitch: number; block: number; route: string; garage: { col: number; row: number } };
+const maps: Record<'desk' | 'mob', RouteMap> = {
+  // c(k) = k*pitch + block + (pitch-block)/2 es el eje de cada calle
+  desk: { w: 1440, h: 900, pitch: 120, block: 96, route: 'M348 900 V708 H588 V588 H1128', garage: { col: 9, row: 4 } },
+  mob: { w: 400, h: 860, pitch: 100, block: 78, route: 'M189 860 V689 H289 V489 H339', garage: { col: 3, row: 4 } },
+};
+const blocksOf = (m: RouteMap) => {
+  const out: { x: number; y: number; garage: boolean }[] = [];
+  for (let r = 0; r * m.pitch < m.h; r++)
+    for (let c = 0; c * m.pitch < m.w; c++) out.push({ x: c * m.pitch, y: r * m.pitch, garage: c === m.garage.col && r === m.garage.row });
+  return out;
+};
 const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cuadra-motion.mp4'));
 ---
 <section id="historia" class="story relative" aria-labelledby="story-title">
@@ -35,19 +46,30 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
 
   <article class="moment moment-turn" data-reveal>
     <div class="turn-map" aria-hidden="true">
-      <svg class="turn-grid" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="cuadras" width="120" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-            <rect x="10" y="10" width="100" height="76" rx="6" class="block" />
-          </pattern>
-        </defs>
-        <rect width="800" height="600" fill="url(#cuadras)" />
-      </svg>
       <div class="turn-glow"></div>
-      {story.turn.markers.map((m, i) => (
-        <PriceChip price={m.price} class="turn-chip" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
-      ))}
-      <ParkingPin price={story.turn.reserved.price} class="turn-pin" style={`left:${story.turn.reserved.x}%;top:${story.turn.reserved.y}%`} />
+      {(['desk', 'mob'] as const).map((k) => {
+        const m = maps[k];
+        const g = { x: m.garage.col * m.pitch + m.block / 2, y: m.garage.row * m.pitch + m.block / 2 };
+        return (
+          <svg class={`turn-route turn-route-${k}`} viewBox={`0 0 ${m.w} ${m.h}`} preserveAspectRatio={k === 'desk' ? 'xMaxYMax slice' : 'xMidYMax slice'} data-route>
+            <defs>
+              <filter id={`glow-${k}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+            </defs>
+            {blocksOf(m).map((b) => (
+              <rect x={b.x} y={b.y} width={m.block} height={m.block} rx="10" class:list={['block', { 'block-garage': b.garage }]} />
+            ))}
+            <path d={m.route} class="route-base" />
+            <path d={m.route} class="route-line" filter={`url(#glow-${k})`} pathLength="1" />
+            <g class="route-car"><circle r="16" class="car-halo" /><circle r="9" class="car-dot" /><circle r="3.5" fill="#fff" /></g>
+            <g class="route-check" transform={`translate(${g.x} ${g.y})`}>
+              <g class="check-inner">
+                <circle r="26" class="check-bg" />
+                <path d="M-10 0 l7 7 l13 -14" class="check-mark" pathLength="1" />
+              </g>
+            </g>
+          </svg>
+        );
+      })}
     </div>
     <div class="turn-shade" aria-hidden="true"></div>
     <div class="container-site moment-body turn-body">
@@ -91,14 +113,23 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
   /* Giro: aparece la interfaz, se apaga el rojo, entra la luz violeta y el ritmo se frena (600 ms). */
   .moment-turn { background: radial-gradient(90% 70% at 70% 60%, var(--color-night-1) 0%, var(--color-night-2) 70%); align-items: flex-start; }
   .turn-map { position: absolute; inset: 0; }
-  .turn-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .turn-grid :global(.block) { fill: rgb(157 144 255 / 0.07); stroke: rgb(157 144 255 / 0.16); stroke-width: 1; }
   .turn-glow { position: absolute; left: 50%; top: 55%; width: 70vmax; height: 50vmax; translate: -50% -50%; background: radial-gradient(closest-side, rgb(89 60 251 / 0.35), transparent); opacity: 0; transition: opacity 1.2s var(--ease-out-power3); }
-  :global(.turn-chip) { position: absolute; translate: -50% -50%; opacity: 0; transform: scale(0.6); transition: opacity 600ms var(--ease-out-power3), transform 600ms var(--ease-out-power3); transition-delay: calc(500ms + var(--i) * 180ms); }
-  :global(.turn-pin) { position: absolute; translate: -50% -100%; opacity: 0; transform: translateY(-24px); transition: opacity 600ms var(--ease-out-power3) 1700ms, transform 600ms var(--ease-out-power3) 1700ms; }
   .moment-turn.is-in .turn-glow { opacity: 1; }
-  .moment-turn.is-in :global(.turn-chip) { opacity: 1; transform: none; }
-  .moment-turn.is-in :global(.turn-pin) { opacity: 1; transform: none; }
+  .turn-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .turn-route-mob { display: none; }
+  @media (max-width: 767px) { .turn-route-desk { display: none; } .turn-route-mob { display: block; } }
+  .turn-route .block { fill: rgb(157 144 255 / 0.06); stroke: rgb(157 144 255 / 0.16); stroke-width: 1; transition: fill 500ms var(--ease-out-power3), stroke 500ms var(--ease-out-power3); }
+  .route-base { fill: none; stroke: rgb(157 144 255 / 0.14); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 12; }
+  .route-line { fill: none; stroke: #8B74FF; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .route-car { opacity: 0; }
+  .car-halo { fill: rgb(89 60 251 / 0.35); }
+  .car-dot { fill: #8B74FF; stroke: #fff; stroke-width: 2; }
+  .check-inner { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .check-bg { fill: var(--color-brand-light); }
+  .check-mark { fill: none; stroke: var(--color-night-2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 350ms var(--ease-out-power3) 200ms; }
+  .turn-route.is-arrived .block-garage { fill: rgb(139 116 255 / 0.32); stroke: #8B74FF; }
+  .turn-route.is-arrived .check-inner { transform: scale(1); }
+  .turn-route.is-arrived .check-mark { stroke-dashoffset: 0; }
   .turn-shade { position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-night-2) 0%, rgb(5 4 15 / 0.7) 30%, transparent 55%); pointer-events: none; }
   .turn-body { padding-top: clamp(6rem, 14vh, 9rem); }
   .turn-time { color: var(--color-brand-light); opacity: 1; }
@@ -111,7 +142,7 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
 
   @media (prefers-reduced-motion: reduce) {
     .moment { position: relative; }
-    .moment-tense [class^='moment-'], .moment-tense .stats, .turn-time, .turn-title, :global(.turn-chip), :global(.turn-pin), .turn-glow { opacity: 1 !important; transform: none !important; }
+    .moment-tense [class^='moment-'], .moment-tense .stats, .turn-time, .turn-title, .turn-glow { opacity: 1 !important; transform: none !important; }
     :global(.moment-scene .scene-img) { transform: none !important; }
   }
 </style>
@@ -122,4 +153,44 @@ const hasBrandVideo = existsSync(path.join(process.cwd(), 'public/media/brand/cu
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }, { threshold: 0.35 });
   items.forEach((el) => io.observe(el));
+
+  // Ruta del giro: se dibuja una vez cada vez que el momento entra en pantalla, y se reinicia al salir.
+  const turn = document.querySelector<HTMLElement>('.moment-turn');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (turn) {
+    const svgs = [...turn.querySelectorAll<SVGSVGElement>('[data-route]')];
+    let raf = 0;
+    let played = false;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const setFrame = (svg: SVGSVGElement, p: number) => {
+      const line = svg.querySelector<SVGPathElement>('.route-line')!;
+      const car = svg.querySelector<SVGGElement>('.route-car')!;
+      const len = line.getTotalLength();
+      const pt = line.getPointAtLength(len * p);
+      line.style.strokeDashoffset = String(1 - p);
+      car.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+      car.style.opacity = p > 0 ? '1' : '0';
+    };
+    const reset = () => { cancelAnimationFrame(raf); played = false; svgs.forEach((s) => { s.classList.remove('is-arrived'); setFrame(s, 0); }); };
+    const finish = () => svgs.forEach((s) => { setFrame(s, 1); s.classList.add('is-arrived'); });
+    const play = () => {
+      played = true;
+      if (reduce) return finish();
+      const start = performance.now() + 500;
+      const dur = 2400;
+      const tick = (now: number) => {
+        const t = Math.min(Math.max((now - start) / dur, 0), 1);
+        svgs.forEach((s) => setFrame(s, ease(t)));
+        if (t < 1) raf = requestAnimationFrame(tick); else svgs.forEach((s) => s.classList.add('is-arrived'));
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    reset();
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.intersectionRatio >= 0.6 && !played) play();
+        else if (!e.isIntersecting) reset();
+      }
+    }, { threshold: [0, 0.6] }).observe(turn);
+  }
 </script>
