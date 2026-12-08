@@ -1,22 +1,15 @@
 ---
 import Scene from '../ui/Scene.astro';
 import Phone from '../ui/Phone.astro';
-import PriceMarker from '../ui/PriceMarker.astro';
+import ParkingPin from '../ui/ParkingPin.astro';
 import { hero } from '../../data/content';
 ---
 <section id="top" class="hero relative isolate flex h-[100svh] min-h-[620px] overflow-hidden" aria-labelledby="hero-title">
   <Scene name="hero-desktop" mobile="hero-mobile" eager sizes="100vw" class="hero-scene" />
   <div class="hero-shade" aria-hidden="true"></div>
 
-  <div class="hero-markers hidden md:block" aria-hidden="true">
-    {hero.markers.map((m, i) => (
-      <PriceMarker price={m.price} selected={m.selected} class="hero-marker" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
-    ))}
-  </div>
-  <div class="hero-markers md:hidden" aria-hidden="true">
-    {hero.markersMobile.map((m, i) => (
-      <PriceMarker price={m.price} selected={m.selected} class="hero-marker" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
-    ))}
+  <div class="hero-markers" aria-hidden="true">
+    <ParkingPin price={hero.pin.price} class="hero-pin" style={`--x-m:${hero.pin.mobile.x}%;--y-m:${hero.pin.mobile.y}%;--x-d:${hero.pin.desktop.x}%;--y-d:${hero.pin.desktop.y}%`} />
   </div>
 
   <div id="contenido" class="container-site hero-content relative z-10 flex flex-col pt-24 md:justify-center md:pt-20">
@@ -27,7 +20,7 @@ import { hero } from '../../data/content';
     <p class="hero-lead mt-5 max-w-[34ch] text-lead text-muted-dark md:mt-7">{hero.lead}</p>
     <div class="hero-ctas mt-7 flex flex-wrap items-center gap-3 md:mt-9">
       <a class="btn btn-primary" href="#descargar">{hero.primary}</a>
-      <a class="btn btn-ghost" href="#como-funciona">{hero.secondary}</a>
+      <a class="btn btn-ghost hero-secondary" href="#como-funciona">{hero.secondary}</a>
     </div>
   </div>
 
@@ -47,12 +40,14 @@ import { hero } from '../../data/content';
     :global(.hero-scene) { --scene-pos: 62% 55%; }
   }
   .hero-markers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  :global(.hero-marker) { position: absolute; translate: -50% -50%; opacity: 0; animation: marker-in 500ms var(--ease-out-power3) calc(1100ms + var(--i) * 140ms) forwards; }
-  :global(.hero-marker.is-selected) { animation: marker-in 500ms var(--ease-out-power3) calc(1100ms + var(--i) * 140ms) forwards, marker-select 600ms var(--ease-out-power3) 1900ms backwards; }
-  @keyframes marker-in { from { opacity: 0; translate: -50% -20%; } to { opacity: 1; translate: -50% -50%; } }
-  @keyframes marker-select { from { box-shadow: 0 10px 24px -8px rgb(5 4 15 / 0.7); transform: scale(1); } }
+  :global(.hero-pin) { position: absolute; left: var(--x-m); top: var(--y-m); translate: -50% -100%; animation: pin-drop 650ms var(--ease-out-power3) 1150ms both; }
+  @media (min-width: 768px) { :global(.hero-pin) { left: var(--x-d); top: var(--y-d); } }
+  @keyframes pin-drop { from { opacity: 0; transform: translateY(-28px) scale(0.9); } }
 
   .hero-content { flex: 1; }
+  /* En móvil la foto queda detrás del botón secundario: fondo sólido oscuro y borde claro. */
+  .hero-secondary { background: var(--color-glass); border-color: rgb(237 237 237 / 0.55); backdrop-filter: blur(10px); }
+  @media (min-width: 768px) { .hero-secondary { background: rgb(18 18 20 / 0.35); border-color: var(--color-line-dark); } }
   .hero-line { display: block; animation: line-in 600ms var(--ease-out-power3) both; }
   .hero-line:nth-child(1) { animation-delay: 650ms; }
   .hero-line:nth-child(2) { animation-delay: 760ms; }
@@ -67,7 +62,6 @@ import { hero } from '../../data/content';
   @keyframes phone-in { from { opacity: 0; transform: translate(18%, 22%); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-line, .hero-lead, .hero-ctas, .hero-phone, :global(.hero-marker) { animation: none !important; opacity: 1; }
-    :global(.hero-marker.is-selected) { transform: scale(1.12); }
+    .hero-line, .hero-lead, .hero-ctas, .hero-phone, :global(.hero-pin) { animation: none !important; opacity: 1; }
   }
 </style>
