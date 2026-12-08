@@ -1,0 +1,20 @@
+---
+// PriceMarker de la app como pieza de composición.
+interface Props { price: string; selected?: boolean; class?: string; style?: string }
+const { price, selected = false, class: className = '', style } = Astro.props;
+---
+<span class:list={['price-marker', { 'is-selected': selected }, className]} style={style} data-selected={selected ? 'true' : undefined}>
+  {price}
+</span>
+<style>
+  .price-marker {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 4.25rem; height: 2.5rem; padding: 0 0.875rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-light); color: var(--color-ink);
+    font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px -8px rgb(5 4 15 / 0.7);
+    transition: transform 250ms var(--ease-out-power3), box-shadow 250ms var(--ease-out-power3);
+  }
+  .price-marker.is-selected { box-shadow: var(--shadow-halo); transform: scale(1.12); }
+</style>

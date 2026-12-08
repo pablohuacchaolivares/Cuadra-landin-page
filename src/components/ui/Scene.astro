@@ -1,0 +1,45 @@
+---
+// Escena fotográfica generada con Higgsfield. Si el archivo no existe (por ejemplo, en local
+// sin red), muestra la escena construida en código: degradados y luces, sin romper el layout.
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import media from '../../data/media.json';
+interface Props { name: string; mobile?: string; class?: string; eager?: boolean; sizes?: string; fallback?: 'night-street' | 'night-city' | 'traffic' | 'garage-dusk' | 'garage-day' }
+const { name, mobile, class: className = '', eager = false, sizes = '100vw', fallback = 'night-street' } = Astro.props;
+const dir = path.join(process.cwd(), 'public/media/scenes');
+const find = (n?: string) => media.scenes.find((s) => s.name === n);
+const desk = find(name);
+const mob = find(mobile);
+const has = (s?: { name: string; widths: number[] }) => !!s && s.widths.every((w) => existsSync(path.join(dir, `${s.name}-${w}.webp`)));
+const set = (s: { name: string; widths: number[] }, ext: string) => s.widths.map((w) => `/media/scenes/${s.name}-${w}.${ext} ${w}w`).join(', ');
+const okDesk = has(desk);
+const okMob = has(mob);
+---
+<div class:list={['scene', className]} data-scene={name}>
+  {okDesk && desk ? (
+    <picture>
+      {okMob && mob && <source media="(max-width: 767px)" type="image/avif" srcset={set(mob, 'avif')} sizes={sizes} />}
+      {okMob && mob && <source media="(max-width: 767px)" type="image/webp" srcset={set(mob, 'webp')} sizes={sizes} />}
+      <source type="image/avif" srcset={set(desk, 'avif')} sizes={sizes} />
+      <img class="scene-img" src={`/media/scenes/${desk.name}-${desk.widths[1] ?? desk.widths[0]}.webp`} srcset={set(desk, 'webp')} sizes={sizes} width={desk.width} height={desk.height} alt={desk.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'} />
+    </picture>
+  ) : (
+    <div class:list={['scene-fallback', `fb-${fallback}`]} role="img" aria-label={desk?.alt ?? ''}>
+      <span class="fb-light fb-light-a"></span>
+      <span class="fb-light fb-light-b"></span>
+      <span class="fb-road"></span>
+    </div>
+  )}
+</div>
+<style>
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+  .scene picture, .scene-img { display: block; width: 100%; height: 100%; }
+  .scene-img { object-fit: cover; object-position: var(--scene-pos, 60% 50%); }
+  .scene-fallback { position: absolute; inset: 0; background: radial-gradient(120% 80% at 70% 70%, var(--color-night-1) 0%, var(--color-night-2) 60%), var(--color-night-2); }
+  .fb-road { position: absolute; left: -10%; right: -10%; bottom: 0; height: 42%; background: linear-gradient(180deg, rgb(237 237 237 / 0.06), transparent 30%), repeating-linear-gradient(90deg, transparent 0 46%, rgb(237 237 237 / 0.08) 46% 54%, transparent 54% 100%); transform: perspective(600px) rotateX(58deg); transform-origin: bottom; }
+  .fb-light { position: absolute; border-radius: 50%; filter: blur(40px); }
+  .fb-light-a { width: 46%; height: 26%; right: 8%; bottom: 22%; background: radial-gradient(closest-side, rgb(244 241 232 / 0.55), transparent); }
+  .fb-light-b { width: 30%; height: 40%; right: 0; top: 18%; background: radial-gradient(closest-side, rgb(255 179 107 / 0.25), transparent); }
+  .fb-traffic .fb-light-a { background: radial-gradient(closest-side, rgb(255 45 61 / 0.45), transparent); left: 10%; right: auto; }
+  .fb-garage-day { background: linear-gradient(180deg, var(--color-garage-day-1), var(--color-garage-day-2)); }
+</style>

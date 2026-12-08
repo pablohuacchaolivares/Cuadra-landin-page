@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+# Generado por scripts/prepare-media.mjs en cada build
+public/media/scenes/
+public/media/app/*.webp
+.DS_Store

@@ -1,0 +1,80 @@
+---
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import { site } from '../../config/site';
+import { header } from '../../data/content';
+---
+<header class="site-header fixed inset-x-0 top-0 z-50" data-state="top">
+  <div class="header-bg" aria-hidden="true"></div>
+  <div class="container-site relative flex h-16 items-center gap-4 md:h-20">
+    <Logo animated />
+    <nav aria-label="Principal" class="ml-6 hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {site.nav.map((item) => (
+          <li><a class="nav-link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="ml-auto flex items-center gap-1 md:gap-3">
+      <a class="nav-link owners-link" href="#propietarios">{header.owners}</a>
+      <a class="btn btn-sm header-cta" href="#descargar">{header.download}</a>
+      <button class="menu-btn lg:hidden" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label={header.menu}>
+        <Icon name="menu" class="icon-open" />
+        <Icon name="close" class="icon-close" />
+      </button>
+    </div>
+  </div>
+  <div id="menu-movil" class="mobile-menu lg:hidden" hidden>
+    <nav aria-label="Menú móvil" class="container-site pb-6">
+      <ul class="flex flex-col">
+        {site.nav.map((item) => (
+          <li><a class="mobile-link" href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a class="mobile-link" href="#propietarios">{header.owners}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header-bg { position: absolute; inset: 0; background: var(--color-glass); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--color-line-dark); opacity: 0; transition: opacity 250ms var(--ease-out-power3); }
+  .site-header[data-state='solid'] .header-bg, .site-header[data-menu='open'] .header-bg { opacity: 1; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.875rem; border-radius: var(--radius-pill); font-weight: 500; font-size: 0.9375rem; color: var(--color-surface-light); transition: background-color 200ms var(--ease-out-power3); }
+  .nav-link:hover { background: rgb(237 237 237 / 0.1); }
+  /* Sobre el hero el CTA del hero es el único morado sólido; la cabecera usa contorno. */
+  .header-cta { color: var(--color-surface-light); border: 1.5px solid var(--color-line-dark); }
+  .header-cta:hover { border-color: var(--color-surface-light); }
+  .site-header[data-state='solid'] .header-cta { background: var(--color-brand); border-color: transparent; color: white; }
+  .site-header[data-state='solid'] .header-cta:hover { background: var(--color-brand-deep); }
+  .owners-link { display: none; }
+  @media (min-width: 768px) { .owners-link { display: inline-flex; } }
+  .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--color-surface-light); }
+  .menu-btn:hover { background: rgb(237 237 237 / 0.1); }
+  .menu-btn :global(.icon-close), .menu-btn[aria-expanded='true'] :global(.icon-open) { display: none; }
+  .menu-btn[aria-expanded='true'] :global(.icon-close) { display: block; }
+  @media (min-width: 1024px) { .menu-btn, .mobile-menu { display: none !important; } }
+  .mobile-menu { position: relative; }
+  .mobile-link { display: flex; align-items: center; min-height: 52px; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--color-line-dark); }
+</style>
+
+<script>
+  const headerEl = document.querySelector<HTMLElement>('.site-header');
+  const hero = document.querySelector('#top');
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.querySelector<HTMLElement>('#menu-movil');
+  if (headerEl && hero) {
+    const io = new IntersectionObserver(([entry]) => {
+      headerEl.dataset.state = entry.intersectionRatio > 0.12 ? 'top' : 'solid';
+    }, { threshold: [0, 0.12, 0.5] });
+    io.observe(hero);
+  }
+  const setMenu = (open: boolean) => {
+    if (!btn || !menu || !headerEl) return;
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    headerEl.dataset.menu = open ? 'open' : 'closed';
+  };
+  btn?.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+</script>

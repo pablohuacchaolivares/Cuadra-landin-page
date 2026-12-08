@@ -1,0 +1,13 @@
+---
+// Material Symbols Rounded, estilo contorno (peso 400), incrustado como SVG en el build.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 24, class: className = '' } = Astro.props;
+const require = createRequire(import.meta.url);
+const file = require.resolve(`@material-symbols/svg-400/rounded/${name}.svg`);
+const raw = readFileSync(file, 'utf8');
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 -960 960 960';
+---
+<svg class={className} width={size} height={size} viewBox={viewBox} fill="currentColor" aria-hidden="true" set:html={inner} />

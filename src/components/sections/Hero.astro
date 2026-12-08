@@ -1,0 +1,73 @@
+---
+import Scene from '../ui/Scene.astro';
+import Phone from '../ui/Phone.astro';
+import PriceMarker from '../ui/PriceMarker.astro';
+import { hero } from '../../data/content';
+---
+<section id="top" class="hero relative isolate flex h-[100svh] min-h-[620px] overflow-hidden" aria-labelledby="hero-title">
+  <Scene name="hero-desktop" mobile="hero-mobile" eager sizes="100vw" class="hero-scene" />
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-markers hidden md:block" aria-hidden="true">
+    {hero.markers.map((m, i) => (
+      <PriceMarker price={m.price} selected={m.selected} class="hero-marker" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
+    ))}
+  </div>
+  <div class="hero-markers md:hidden" aria-hidden="true">
+    {hero.markersMobile.map((m, i) => (
+      <PriceMarker price={m.price} selected={m.selected} class="hero-marker" style={`left:${m.x}%;top:${m.y}%;--i:${i}`} />
+    ))}
+  </div>
+
+  <div id="contenido" class="container-site hero-content relative z-10 flex flex-col pt-24 md:justify-center md:pt-20">
+    <h1 id="hero-title" class="text-display max-w-[11ch] font-bold">
+      <span class="hero-line">Cuadra el carro</span>
+      <span class="hero-line">antes de salir.</span>
+    </h1>
+    <p class="hero-lead mt-5 max-w-[34ch] text-lead text-muted-dark md:mt-7">{hero.lead}</p>
+    <div class="hero-ctas mt-7 flex flex-wrap items-center gap-3 md:mt-9">
+      <a class="btn btn-primary" href="#descargar">{hero.primary}</a>
+      <a class="btn btn-ghost" href="#como-funciona">{hero.secondary}</a>
+    </div>
+  </div>
+
+  <div class="hero-phone" aria-hidden="true">
+    <Phone screen="01-busqueda-mapa" sizes="(min-width: 768px) 300px, 40vw" />
+  </div>
+</section>
+
+<style>
+  .hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(5 4 15 / 0.82) 0%, rgb(5 4 15 / 0.35) 42%, transparent 60%, rgb(18 18 20 / 0.9) 100%); }
+  @media (min-width: 768px) {
+    .hero-shade { background:
+      linear-gradient(90deg, rgb(5 4 15 / 0.88) 0%, rgb(5 4 15 / 0.55) 34%, transparent 62%),
+      linear-gradient(180deg, rgb(5 4 15 / 0.5) 0%, transparent 22%, transparent 78%, var(--color-surface-dark) 100%); }
+    :global(.hero-scene) { --scene-pos: 62% 55%; }
+  }
+  .hero-markers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  :global(.hero-marker) { position: absolute; translate: -50% -50%; opacity: 0; animation: marker-in 500ms var(--ease-out-power3) calc(1100ms + var(--i) * 140ms) forwards; }
+  :global(.hero-marker.is-selected) { animation: marker-in 500ms var(--ease-out-power3) calc(1100ms + var(--i) * 140ms) forwards, marker-select 600ms var(--ease-out-power3) 1900ms backwards; }
+  @keyframes marker-in { from { opacity: 0; translate: -50% -20%; } to { opacity: 1; translate: -50% -50%; } }
+  @keyframes marker-select { from { box-shadow: 0 10px 24px -8px rgb(5 4 15 / 0.7); transform: scale(1); } }
+
+  .hero-content { flex: 1; }
+  .hero-line { display: block; animation: line-in 600ms var(--ease-out-power3) both; }
+  .hero-line:nth-child(1) { animation-delay: 650ms; }
+  .hero-line:nth-child(2) { animation-delay: 760ms; }
+  .hero-lead { animation: line-in 600ms var(--ease-out-power3) 900ms both; }
+  .hero-ctas { animation: line-in 600ms var(--ease-out-power3) 1000ms both; }
+  @keyframes line-in { from { opacity: 0.001; transform: translateY(24px); } }
+
+  .hero-phone { position: absolute; z-index: 3; right: -6vw; bottom: -40vw; width: 40vw; max-width: 200px; rotate: -12deg; animation: phone-in 900ms var(--ease-out-power3) 1200ms both; }
+  @media (min-width: 768px) {
+    .hero-phone { right: max(2vw, calc((100vw - 1320px) / 2 - 40px)); bottom: -24%; width: clamp(220px, 20vw, 290px); max-width: none; rotate: -10deg; }
+  }
+  @keyframes phone-in { from { opacity: 0; transform: translate(18%, 22%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line, .hero-lead, .hero-ctas, .hero-phone, :global(.hero-marker) { animation: none !important; opacity: 1; }
+    :global(.hero-marker.is-selected) { transform: scale(1.12); }
+  }
+</style>
