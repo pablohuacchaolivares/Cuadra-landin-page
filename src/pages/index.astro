@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/sections/Header.astro';
-import Hero from '../components/sections/Hero.astro';
 import Story from '../components/sections/Story.astro';
 import Features from '../components/sections/Features.astro';
 import HowItWorks from '../components/sections/HowItWorks.astro';
@@ -10,6 +9,7 @@ import Owners from '../components/sections/Owners.astro';
 import Faq from '../components/sections/Faq.astro';
 import Download from '../components/sections/Download.astro';
 import Film from '../components/sections/Film.astro';
+import HeroMockup from '../components/sections/HeroMockup.astro';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import media from '../data/media.json';
@@ -21,20 +21,17 @@ const hasFilm = media.film.clips.every((c) => existsSync(path.join(process.cwd()
   <Header />
   <main class="relative">
     <div id="top" class="hero-sentinel" aria-hidden="true"></div>
+    <HeroMockup />
     {hasFilm ? (
       <>
         <Film />
         <div class="film-fallback">
-          <Hero idSuffix="-estatico" />
           <Story part="tense" />
         </div>
         <Story part="turn" />
       </>
     ) : (
-      <>
-        <Hero />
-        <Story />
-      </>
+      <Story />
     )}
     <Features />
     <HowItWorks />

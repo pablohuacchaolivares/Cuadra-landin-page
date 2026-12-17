@@ -1,0 +1,119 @@
+---
+// Portada con mockup: una mano sostiene el teléfono con el mapa real de Cuadra (foto de Higgsfield,
+// GPT Image 2.6) y dos tarjetas flotantes en HTML. Las tarjetas viven dentro del mismo cuadro que la
+// foto (16:9 en desktop, 9:16 en móvil), así que siguen al teléfono en cualquier ancho.
+import Icon from '../ui/Icon.astro';
+import media from '../../data/media.json';
+import { hero } from '../../data/content';
+const find = (n: string) => media.scenes.find((s) => s.name === n)!;
+const desk = find('hero-mockup-desktop');
+const mob = find('hero-mockup-mobile');
+const set = (s: { name: string; widths: number[] }, ext: string) => s.widths.map((w) => `/media/scenes/${s.name}-${w}.${ext} ${w}w`).join(', ');
+---
+<section class="hm relative isolate overflow-hidden" aria-labelledby="hero-title">
+  <div class="hm-frame" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 1023px)" type="image/avif" srcset={set(mob, 'avif')} sizes="100vw" />
+      <source media="(max-width: 1023px)" type="image/webp" srcset={set(mob, 'webp')} sizes="100vw" />
+      <source type="image/avif" srcset={set(desk, 'avif')} sizes="100vw" />
+      <img class="hm-img" src={`/media/scenes/${desk.name}-${desk.widths[1]}.webp`} srcset={set(desk, 'webp')} sizes="100vw" width={desk.width} height={desk.height} alt="" loading="eager" fetchpriority="high" decoding="sync" />
+    </picture>
+
+    <div class="hm-card hm-card-price">
+      <div class="hm-card-row">
+        <span class="hm-card-label">Cochera reservada</span>
+        <span class="hm-chip"><Icon name="check" size={14} /> Lista</span>
+      </div>
+      <p class="hm-price"><strong>{hero.pin.price}</strong> <span>la hora</span></p>
+      <span class="hm-bar"><span></span></span>
+      <span class="hm-card-foot">Tu sitio ya te espera</span>
+    </div>
+
+    <div class="hm-card hm-card-safe">
+      <div>
+        <span class="hm-card-label">Seguridad</span>
+        <p class="hm-card-title">Vigilancia 24 h</p>
+      </div>
+      <span class="hm-status"><span class="hm-dot"></span>Activa</span>
+    </div>
+  </div>
+  <div class="hm-shade" aria-hidden="true"></div>
+
+  <div id="contenido" class="container-site hm-content relative z-10 flex flex-col">
+    <h1 id="hero-title" class="text-display max-w-[11ch] font-bold">
+      <span class="hm-line">Cuadra el carro</span>
+      <span class="hm-line">antes de salir.</span>
+    </h1>
+    <p class="hm-lead mt-5 max-w-[34ch] text-lead text-muted-dark md:mt-7">{hero.lead}</p>
+    <div class="hm-ctas mt-7 hidden md:flex flex-wrap items-center gap-3 md:mt-9">
+      <a class="btn btn-primary" href="#descargar">{hero.primary}</a>
+      <a class="btn btn-ghost hm-secondary" href="#como-funciona">{hero.secondary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hm { height: 100svh; min-height: 640px; background: var(--color-night-2); }
+  /* Cuadro con la proporción de la foto que cubre la pantalla (como object-fit: cover). */
+  .hm-frame { position: absolute; left: 50%; top: 50%; aspect-ratio: 9 / 16; width: max(100%, 100svh * 9 / 16); translate: -50% -50%; }
+  @media (min-width: 1024px) {
+    /* Abajo a la derecha, por debajo del header; los bordes se funden con el fondo. */
+    .hm-frame { aspect-ratio: 16 / 9; width: min(105%, (max(100svh, 640px) - 4.5rem) * 16 / 9); left: auto; right: 0; top: auto; bottom: 0; translate: 4% 0;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%), linear-gradient(90deg, transparent 0%, #000 14%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%), linear-gradient(90deg, transparent 0%, #000 14%);
+      mask-composite: intersect; }
+  }
+  .hm-frame picture, .hm-img { display: block; width: 100%; height: 100%; }
+  .hm-img { object-fit: cover; }
+
+  .hm-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgb(5 4 15 / 0.7) 0%, rgb(5 4 15 / 0.2) 34%, transparent 48%, transparent 85%, var(--color-surface-dark) 100%); }
+  @media (min-width: 1024px) {
+    .hm-shade { background:
+      linear-gradient(90deg, rgb(5 4 15 / 0.78) 0%, rgb(5 4 15 / 0.45) 34%, transparent 52%),
+      linear-gradient(180deg, transparent 80%, var(--color-surface-dark) 100%); }
+  }
+
+  .hm-content { height: 100%; padding-top: 6rem; }
+  @media (min-width: 1024px) { .hm-content { justify-content: center; padding-top: 5rem; } }
+
+  /* Tarjetas flotantes: posición en % del cuadro de la foto. */
+  .hm-card { position: absolute; border-radius: 1.25rem; background: rgb(10 9 18 / 0.86); border: 1px solid var(--color-line-dark);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); backdrop-filter: blur(14px); color: var(--color-surface-light);
+    animation: card-in 700ms var(--ease-out-power3) both; font-size: clamp(0.75rem, 0.55rem + 0.45vw, 0.9375rem); }
+  .hm-card-price { left: 75%; top: 20%; width: 15.5em; padding: 1.1em 1.25em 1.15em; animation-delay: 1250ms; }
+  .hm-card-safe { left: 46%; top: 71%; width: 16.5em; padding: 1em 1.25em; display: flex; align-items: flex-end; justify-content: space-between; gap: 1em; animation-delay: 1450ms; }
+  @media (max-width: 1023px) {
+    .hm-card { font-size: 0.8125rem; }
+    .hm-card-price { left: auto; right: 5%; top: 47%; }
+    .hm-card-safe { left: 5%; top: 84%; }
+  }
+  .hm-card-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; }
+  .hm-card-label { font-size: 0.875em; color: var(--color-muted-dark); }
+  .hm-chip { display: inline-flex; align-items: center; gap: 0.25em; padding: 0.3em 0.7em; border-radius: 999px; font-size: 0.8125em; font-weight: 600;
+    color: var(--color-brand-light); background: rgb(157 144 255 / 0.14); }
+  .hm-price { margin-top: 0.35em; display: flex; align-items: baseline; gap: 0.4em; }
+  .hm-price strong { font-size: 2.6em; line-height: 1; letter-spacing: -0.03em; color: var(--color-brand-light); }
+  .hm-price span { font-size: 0.9375em; color: var(--color-muted-dark); }
+  .hm-bar { display: block; margin-top: 0.85em; height: 0.3em; border-radius: 999px; background: rgb(237 237 237 / 0.14); overflow: hidden; }
+  .hm-bar span { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--color-brand-light); transform-origin: left; animation: bar-fill 1100ms var(--ease-out-power3) 1650ms both; }
+  .hm-card-foot { display: block; margin-top: 0.6em; font-size: 0.875em; color: var(--color-muted-dark); }
+  .hm-card-title { white-space: nowrap; margin-top: 0.2em; font-size: 1.15em; font-weight: 600; }
+  .hm-status { display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.875em; font-weight: 600; color: var(--color-brand-light); white-space: nowrap; }
+  .hm-dot { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--color-brand-light); box-shadow: 0 0 0 0.3em rgb(157 144 255 / 0.2); }
+  @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+  @keyframes bar-fill { from { transform: scaleX(0); } }
+
+  .hm-secondary { background: rgb(18 18 20 / 0.35); border-color: var(--color-line-dark); backdrop-filter: blur(10px); }
+  .hm-line { display: block; animation: line-in 600ms var(--ease-out-power3) both; }
+  .hm-line:nth-child(1) { animation-delay: 250ms; }
+  .hm-line:nth-child(2) { animation-delay: 360ms; }
+  .hm-lead { animation: line-in 600ms var(--ease-out-power3) 500ms both; }
+  .hm-ctas { animation: line-in 600ms var(--ease-out-power3) 600ms both; }
+  @keyframes line-in { from { opacity: 0.001; transform: translateY(24px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hm-line, .hm-lead, .hm-ctas, .hm-card, .hm-bar span { animation: none !important; }
+  }
+</style>

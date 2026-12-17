@@ -1,6 +1,29 @@
 {
   "scenes": [
     {
+      "name": "hero-mockup-desktop",
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3NGXE1UhPp8EjrOxqhfDO88rThe/hf_20261217_150444_032e479b-d205-4021-8335-1dcb8a7519fe.png",
+      "alt": "Una mano sostiene un teléfono con el mapa de Cuadra en Miraflores y precios de cocheras por hora."
+    },
+    {
+      "name": "hero-mockup-mobile",
+      "width": 1080,
+      "height": 1920,
+      "widths": [
+        540,
+        1080
+      ],
+      "source": "PENDIENTE",
+      "alt": "Una mano sostiene un teléfono con el mapa de Cuadra en Miraflores y precios de cocheras por hora."
+    },
+    {
       "name": "hero-desktop",
       "width": 2400,
       "height": 1350,

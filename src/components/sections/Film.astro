@@ -11,9 +11,9 @@ const clips = media.film.clips.map((c) => `/media/film/${c.name}.mp4`);
 const [m1, m2, m3] = story.moments;
 const cfg = { segments: film.segments, layers: film.layers, pinsIn: film.pinsIn, pinsOut: film.pinsOut };
 ---
-<section class="film" data-film style={`--film-h:${film.heightSvh}svh`} aria-labelledby="hero-title">
+<section class="film" data-film style={`--film-h:${film.heightSvh}svh`} aria-labelledby="film-title">
   <div class="film-stage">
-    <Scene name="hero-desktop" mobile="hero-mobile" eager sizes="100vw" class="film-poster" />
+    <Scene name="hero-desktop" mobile="hero-mobile" sizes="100vw" class="film-poster" />
     {clips.map((src, i) => (
       <video class="film-video" data-clip={i} data-src={src} muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     ))}
@@ -29,21 +29,7 @@ const cfg = { segments: film.segments, layers: film.layers, pinsIn: film.pinsIn,
       ))}
     </div>
 
-    <div class="film-layer film-hero" data-layer="hero">
-      <div id="contenido" class="container-site film-hero-body">
-        <h1 id="hero-title" class="text-display max-w-[11ch] font-bold">
-          <span class="hero-line">Cuadra el carro</span>
-          <span class="hero-line">antes de salir.</span>
-        </h1>
-        <p class="hero-lead mt-5 max-w-[34ch] text-lead text-muted-dark md:mt-7">{hero.lead}</p>
-        <div class="hero-ctas mt-7 hidden md:flex flex-wrap items-center gap-3 md:mt-9">
-          <a class="btn btn-primary" href="#descargar">{hero.primary}</a>
-          <a class="btn btn-ghost film-secondary" href="#como-funciona">{hero.secondary}</a>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="sr-only">El problema empieza al salir de casa</h2>
+    <h2 id="film-title" class="sr-only">El problema empieza al salir de casa</h2>
     <div class="film-layer film-moment" data-layer="m1">
       <div class="container-site">
         <p class="eyebrow film-time">{m1.time}</p>
@@ -101,17 +87,7 @@ const cfg = { segments: film.segments, layers: film.layers, pinsIn: film.pinsIn,
 
   .film-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: clamp(3rem, 9vh, 6rem); opacity: 0; visibility: hidden; will-change: opacity, transform; }
   .film-layer > * { width: 100%; }
-  .film-hero { align-items: flex-start; padding-top: 6rem; opacity: 1; visibility: visible; }
-  @media (min-width: 768px) { .film-hero { align-items: center; padding: 5rem 0 0; } }
   .film-moment-top { align-items: flex-start; padding-top: clamp(6rem, 14vh, 9rem); }
-  .film-secondary { background: var(--color-glass); border-color: rgb(237 237 237 / 0.55); backdrop-filter: blur(10px); }
-  @media (min-width: 768px) { .film-secondary { background: rgb(18 18 20 / 0.35); border-color: var(--color-line-dark); } }
-  .hero-line { display: block; animation: line-in 600ms var(--ease-out-power3) both; }
-  .hero-line:nth-child(1) { animation-delay: 650ms; }
-  .hero-line:nth-child(2) { animation-delay: 760ms; }
-  .hero-lead { animation: line-in 600ms var(--ease-out-power3) 900ms both; }
-  .hero-ctas { animation: line-in 600ms var(--ease-out-power3) 1000ms both; }
-  @keyframes line-in { from { opacity: 0.001; transform: translateY(24px); } }
 
   .film-time { color: var(--color-surface-light); opacity: 0.85; }
   .film-title { margin-top: 0.875rem; max-width: 16ch; font-size: var(--text-h2); line-height: 0.96; letter-spacing: -0.035em; text-shadow: 0 2px 30px rgb(0 0 0 / 0.5); }
